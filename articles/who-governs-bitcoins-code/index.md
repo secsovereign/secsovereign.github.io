@@ -5,6 +5,7 @@
 ## Key findings
 
 - Bitcoin ETF prospectuses disclose that a "loose community" of "core developers" informally manages the protocol's source code. The public record shows that community is a few dozen sustained contributors, and five people hold the keys that merge code.
+
 - Bitcoin Core's written process sets no review minimum. Maintainers merged their own pull requests in about a quarter of their merges over the project's history, and in one in five during 2025.
 - Measured against controls regulated firms already apply, SOX change management, SLSA two-person review, and DORA exit planning, Core meets none as written policy, though its practice has improved sharply since 2017.
 - The supply cap has failed once and nearly failed again. A 2010 bug created 184 billion bitcoin, and a patched client shipped within five hours. A 2018 bug would have let a miner inflate supply. An anonymous reporter reported that bug privately on September 17, at 14:57 UTC, to developers of Bitcoin Core, Bitcoin ABC, and Bitcoin Unlimited. Matt Corallo identified the inflation bug at 17:47 UTC and opened pull request 14247 at 21:57 UTC. Wladimir van der Laan merged it at 23:21 UTC. Release binaries were available at 20:44 UTC on September 18, and the inflation flaw was disclosed on September 20. The patch landed the same day, the binaries the next day, and the public inflation disclosure three days after the report. The reporter later self-identified as Awemany, a Bitcoin Unlimited developer.
@@ -20,6 +21,7 @@ The wording matters, and it varies by issuer in ways that tell a diligence team 
 ## The loose community is small enough to count
 
 <figure class="chart-preserve">
+
 <img src="charts/contributor-funnel.png?v=dark3" alt="The loose community of core developers narrows to five merge-key holders. People at each level of involvement in Bitcoin Core, bars on a log scale. Have ever contributed, 2010 to 2026, 7,971. Active in the past year, any GitHub activity, 850. Established authors, 5 or more pull requests merged by a key holder, all time, 207. Sustained active contributors, 5 or more pull requests and a sustained merge record, 72. Active developers in 2024, 5 or more commits that year, 1A1z report, 41. Top authors write 47.8% of pull requests, 10. Merge-key holders can merge to the main branch, 5.">
 <figcaption>BTCDecoded contributor analysis of Bitcoin Core GitHub history, 2010 to 2026, and the 1A1z Funding Bitcoin report (October 2024). Established authors are counted over all time.</figcaption>
 </figure>
@@ -247,6 +249,5 @@ Bitcoin Commons. [Whitepaper](https://thebitcoincommons.org/whitepaper.html), [C
 Quantitative record. [Bitcoin Governance Research](https://github.com/secsovereign/bitcoin-governance-research), covering the executive summary, research methodology, temporal analysis, merge pattern breakdown, cross-repository and size-adjusted comparisons, and contributor analysis.
 
 Corrections. On November 9, 2026, the CVE-2018-17144 account was aligned with the Bitcoin Core notice timeline, and the reporter's later self-identification as Awemany was kept from the Bitcoin ABC report. The merge statistics now carry a published method.
-
 
 Correction dated 2026-11-11. The review-series baseline in this article was 2016 at 83.9 percent. That year is the first year GitHub review objects exist in the dump, so the rate mixes a missing instrument with the later practice. The baseline is 2017. Zero-review self-merges fell from 42.2 percent in 2017 to 4.0 percent in 2026, a partial year. Zero-review merges of other authors' pull requests fell from 32.4 percent in 2017 to 8.8 percent in 2026. The self-merge fall may reflect a maintainer norm, tooling, or how review is recorded. That question is open. The 2016 row stays in the research table. Source: Bitcoin Governance Research, findings/TEMPORAL_ANALYSIS_REPORT.md, note dated 2026-11-11, analysis/findings/data/temporal_analysis.json at commit 1225a188, repository c526cd03.
