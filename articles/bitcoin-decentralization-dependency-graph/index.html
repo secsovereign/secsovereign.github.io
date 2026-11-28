@@ -17,7 +17,6 @@
     <meta property="og:site_name" content="SecureSovereign">
     <meta property="og:locale" content="en_US">
     <meta property="article:published_time" content="2026-11-28">
-    <meta property="article:modified_time" content="2026-11-28">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Bitcoin Decentralization: The Dependency Graph">
     <meta name="twitter:description" content="How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.">
@@ -90,7 +89,7 @@
 </tr>
 <tr>
 <td>Merging</td>
-<td>One of six key holders, Brink-funded</td>
+<td>One of five key holders, Brink-funded</td>
 <td>Half of all PRs</td>
 <td>2025, per Brink's own report</td>
 </tr>
@@ -128,7 +127,7 @@
 No adopted spec
   → Core's behavior defines the rules
     → near-monoculture of one lineage
-      → six merge keys carry network-wide weight
+      → five merge keys carry network-wide weight
         → defaults that custodians and exchanges run
           → fork-choice weight concentrated by default
 
@@ -144,7 +143,7 @@ Economically significant nodes
 </code></pre>
 <p><strong>The implementation track.</strong> The March 2013 chain split shows the entry point working. Bitcoin 0.8 switched databases, and nodes still running 0.7 rejected a large block the new version accepted. Gavin Andresen's post-mortem in BIP 50 found that the Berkeley DB lock configuration in older versions "implicitly had become a network consensus rule." Nobody had written that rule down or decided on it. It was a database setting, and because the software was the only definition of Bitcoin, the setting became Bitcoin. The consensus rules are a small part of that software, about 7% of Core 32.1 by line count according to <em><a href="/articles/the-rules-are-7-percent">The Rules Are 7% of the Program</a></em>, and the rest of the program carries the same authority by default.</p>
 <p>CVE-2018-17144 shows the price of that arrangement. An optimization in Core 0.14.0 skipped a check that was thought redundant. A rewrite in 0.15.0 changed what happened when that check would have fired, and the result was a bug that could create coins from nothing. The inflation case affected 0.15.x through 0.16.2, about a year of releases, until it was reported on September 17, 2018 and fixed in 0.16.3 the next day. No block ever exploited it, so finding it took someone reading the code. The danger lay in what an exploit would have done. Every node would have accepted the inflating block, because every node ran the same code. An independently written implementation without the same defect would have rejected that block, and a split between the two would have exposed the exploit at once. A monoculture has one codebase, one review pool, one merge queue, and nothing to catch what all three miss.</p>
-<p>The same keys reach further than most operators notice. Core ships hardcoded <code>assumevalid</code> and <code>assumeutxo</code> values that let new nodes skip parts of historical validation. Trusting those values means trusting the release process that chose them, the developers who proposed them, the reviewers who checked them, and the signatures on the binary. <em><a href="/articles/dont-trust-verify">Don't Trust, Verify</a></em> covers the same failure mode in hardware wallets, where reputation stood in for an audit. Six people can merge the change that sets them, and they live in a handful of jurisdictions. The Samourai prosecution, which ended in prison sentences for the founders of a non-custodial wallet, showed that US prosecutors will charge the people who write Bitcoin software. Replacing those six would not change the shape, for reasons laid out in <em><a href="/articles/the-vertical-layer-problem">The Vertical Layer Problem</a></em>.</p>
+<p>The same keys reach further than most operators notice. Core ships hardcoded <code>assumevalid</code> and <code>assumeutxo</code> values that let new nodes skip parts of historical validation. Trusting those values means trusting the release process that chose them, the developers who proposed them, the reviewers who checked them, and the signatures on the binary. <em><a href="/articles/dont-trust-verify">Don't Trust, Verify</a></em> covers the same failure mode in hardware wallets, where reputation stood in for an audit. Five people can merge the change that sets them, and they live in a handful of jurisdictions. The Samourai prosecution, which ended in prison sentences for the founders of a non-custodial wallet, showed that US prosecutors will charge the people who write Bitcoin software. Replacing those five would not change the shape, for reasons laid out in <em><a href="/articles/the-vertical-layer-problem">The Vertical Layer Problem</a></em>.</p>
 <p><strong>The block-production track.</strong> Under Stratum V1, which most hashrate still uses, the pool operator builds the block template and the miner only hashes it. Under FPPS, the pool also holds the miner's earnings. Foundry and AntPool together hold close to half of hashrate. An operator that can be reached by a regulator can be told which transactions to leave out, and F2Pool has already filtered transactions once before reversing under public pressure.</p>
 <p><strong>Where they meet.</strong> Both tracks lead to the same place. Protocol changes stick when economically significant nodes enforce them, and those nodes run whatever ships by default. Downstream of that sit four more concentrations. Funding follows the implementation people run. The reviewer pool shrinks to whoever the dominant project accepts, and <em><a href="/articles/what-bitcoins-stalled-proposals-tell-you">What Bitcoin's Stalled Proposals Tell You</a></em> lists the research-complete work that never cleared it. Upgrade governance runs through one merge process, which matters most for decisions like the BIP-361 draft to freeze quantum-vulnerable coins, the subject of <em><a href="/proposals/quantum-adoption">Getting a Quantum Upgrade Adopted Is a Security Problem</a></em>. Lightning repeats the pattern one layer up, with LND at about 84%.</p>
 <hr>

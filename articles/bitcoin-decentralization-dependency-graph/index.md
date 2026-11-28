@@ -34,7 +34,7 @@ This piece is the map. The execution plan, with sequence, cost, and timeline, is
 | Layer | Dominant player | Share | What is measured |
 |---|---|---|---|
 | Node software | Bitcoin Core | ~90% | Reachable nodes, November 2026 |
-| Merging | One of six key holders, Brink-funded | Half of all PRs | 2025, per Brink's own report |
+| Merging | One of five key holders, Brink-funded | Half of all PRs | 2025, per Brink's own report |
 | ASIC manufacturing | Bitmain, on TSMC fabs | ~82% | Cambridge survey, 2024 data |
 | US spot ETF custody | Coinbase | ~85% | Share of ETF-held bitcoin |
 | Lightning | LND | ~84% | Public nodes and capacity |
@@ -55,7 +55,7 @@ IMPLEMENTATION TRACK
 No adopted spec
   → Core's behavior defines the rules
     → near-monoculture of one lineage
-      → six merge keys carry network-wide weight
+      → five merge keys carry network-wide weight
         → defaults that custodians and exchanges run
           → fork-choice weight concentrated by default
 
@@ -74,7 +74,7 @@ Economically significant nodes
 
 CVE-2018-17144 shows the price of that arrangement. An optimization in Core 0.14.0 skipped a check that was thought redundant. A rewrite in 0.15.0 changed what happened when that check would have fired, and the result was a bug that could create coins from nothing. The inflation case affected 0.15.x through 0.16.2, about a year of releases, until it was reported on September 17, 2018 and fixed in 0.16.3 the next day. No block ever exploited it, so finding it took someone reading the code. The danger lay in what an exploit would have done. Every node would have accepted the inflating block, because every node ran the same code. An independently written implementation without the same defect would have rejected that block, and a split between the two would have exposed the exploit at once. A monoculture has one codebase, one review pool, one merge queue, and nothing to catch what all three miss.
 
-The same keys reach further than most operators notice. Core ships hardcoded `assumevalid` and `assumeutxo` values that let new nodes skip parts of historical validation. Trusting those values means trusting the release process that chose them, the developers who proposed them, the reviewers who checked them, and the signatures on the binary. *[Don't Trust, Verify](/articles/dont-trust-verify)* covers the same failure mode in hardware wallets, where reputation stood in for an audit. Six people can merge the change that sets them, and they live in a handful of jurisdictions. The Samourai prosecution, which ended in prison sentences for the founders of a non-custodial wallet, showed that US prosecutors will charge the people who write Bitcoin software. Replacing those six would not change the shape, for reasons laid out in *[The Vertical Layer Problem](/articles/the-vertical-layer-problem)*.
+The same keys reach further than most operators notice. Core ships hardcoded `assumevalid` and `assumeutxo` values that let new nodes skip parts of historical validation. Trusting those values means trusting the release process that chose them, the developers who proposed them, the reviewers who checked them, and the signatures on the binary. *[Don't Trust, Verify](/articles/dont-trust-verify)* covers the same failure mode in hardware wallets, where reputation stood in for an audit. Five people can merge the change that sets them, and they live in a handful of jurisdictions. The Samourai prosecution, which ended in prison sentences for the founders of a non-custodial wallet, showed that US prosecutors will charge the people who write Bitcoin software. Replacing those five would not change the shape, for reasons laid out in *[The Vertical Layer Problem](/articles/the-vertical-layer-problem)*.
 
 **The block-production track.** Under Stratum V1, which most hashrate still uses, the pool operator builds the block template and the miner only hashes it. Under FPPS, the pool also holds the miner's earnings. Foundry and AntPool together hold close to half of hashrate. An operator that can be reached by a regulator can be told which transactions to leave out, and F2Pool has already filtered transactions once before reversing under public pressure.
 

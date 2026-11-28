@@ -10,13 +10,13 @@
       "slug": "bitcoin-governance",
       "title": "Who Controls Bitcoin",
       "published": "2026-04-03",
-      "updated": "2026-11-14"
+      "updated": "2026-11-28"
     },
     {
       "slug": "bitcoin-governance-argument-map",
       "title": "Bitcoin Governance: Argument Map",
       "published": "2026-04-03",
-      "updated": "2026-11-14"
+      "updated": "2026-11-28"
     },
     {
       "slug": "bitcoin-social-capture",
@@ -143,13 +143,12 @@
       "slug": "bitcoin-decentralization-dependency-graph",
       "title": "Bitcoin Decentralization: The Dependency Graph",
       "description": "How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.",
-      "published": "2026-11-28",
-      "updated": "2026-11-28"
+      "published": "2026-11-28"
     },
     {
       "slug": "bitcoin-has-governance",
       "title": "Bitcoin Has Governance, and It Is an Informal Oligarchy",
-      "description": "Six merge keys gate the repository, and the deployment layer can only refuse what they offer. The shortfall is legibility and credible commitment.",
+      "description": "Five merge keys gate the repository, and the deployment layer can only refuse what they offer. The shortfall is legibility and credible commitment.",
       "published": "2026-11-01",
       "unsigned": true,
       "listed": "2026-11-03"
