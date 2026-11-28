@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Decentralization: The Dependency Graph | SecureSovereign</title>
+    <meta name="description" content="How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://secsov.com/articles/bitcoin-decentralization-dependency-graph">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bitcoin Decentralization: The Dependency Graph">
+    <meta property="og:description" content="How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.">
+    <meta property="og:url" content="https://secsov.com/articles/bitcoin-decentralization-dependency-graph">
+    <meta property="og:site_name" content="SecureSovereign">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-11-28">
+    <meta property="article:modified_time" content="2026-11-28">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bitcoin Decentralization: The Dependency Graph">
+    <meta name="twitter:description" content="How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bitcoin Decentralization: The Dependency Graph","description":"How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.","url":"https://secsov.com/articles/bitcoin-decentralization-dependency-graph","mainEntityOfPage":{"@type":"WebPage","@id":"https://secsov.com/articles/bitcoin-decentralization-dependency-graph"},"author":{"@type":"Person","name":"Josh","alternateName":"Secure Sovereign","url":"https://secsov.com/"},"publisher":{"@type":"Organization","name":"SecureSovereign","url":"https://secsov.com/"},"isPartOf":{"@type":"WebSite","name":"SecureSovereign","url":"https://secsov.com/"},"datePublished":"2026-11-28","dateModified":"2026-11-28"}</script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/article.css" rel="stylesheet">
+    <link href="/share.css" rel="stylesheet">
+    </head>
+<body>
+    <nav class="site-nav">
+        <a href="/">← Home</a>
+        <span class="sep">/</span>
+        <span style="color: var(--text-muted); font-family: 'Courier New', monospace; font-size: 0.9rem;">Bitcoin Decentralization: The Dependency Graph</span>
+        <div class="share-widget nav-share" data-share-url="https://secsov.com/articles/bitcoin-decentralization-dependency-graph" data-share-title="Bitcoin Decentralization: The Dependency Graph" data-share-text="Bitcoin Decentralization: The Dependency Graph: How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.">
+        <button type="button" class="share-trigger" aria-expanded="false" aria-haspopup="true" aria-label="Share">
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share
+        </button>
+        <div class="share-menu" role="menu"></div>
+    </div>
+    </nav>
+    <div class="article-wrap">
+        <header class="article-meta">
+        <div class="article-meta-row">
+            <p class="article-dates"><time datetime="2026-11-28">Published November 28, 2026</time></p>
+            <p class="article-downloads">
+        <a class="article-file-link" href="index.pdf" download="bitcoin-decentralization-dependency-graph.pdf">PDF</a>
+        <a class="article-file-link" href="index.md" download="bitcoin-decentralization-dependency-graph.md">Markdown</a>
+    </p>
+        </div>
+        
+    </header>
+        <article class="article-body"><h1>Bitcoin Decentralization: The Dependency Graph</h1>
+<p><em>Every layer of Bitcoin has one dominant player. Those concentrations depend on each other, which means they have to be fixed in order.</em></p>
+<hr>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#i-the-claim">I. The Claim</a></li>
+<li><a href="#ii-one-dominant-player-per-layer">II. One Dominant Player Per Layer</a></li>
+<li><a href="#iii-the-graph">III. The Graph</a></li>
+<li><a href="#iv-where-the-fix-starts">IV. Where the Fix Starts</a></li>
+<li><a href="#v-the-50-line">V. The 50% Line</a></li>
+<li><a href="#vi-the-case-against-plurality">VI. The Case Against Plurality</a></li>
+<li><a href="#vii-what-this-does-not-fix">VII. What This Does Not Fix</a></li>
+<li><a href="#viii-what-to-measure">VIII. What to Measure</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+<hr>
+<h2 id="i-the-claim">I. The Claim</h2>
+<p>Bitcoin's centralization problems are usually listed as separate complaints about pools, custodians, Core, ASICs, and Lightning hubs. Most of them behave as a graph. Each concentration rests on another one beneath it, and a fix applied at the wrong layer drifts back toward the default because the layer underneath keeps producing it.</p>
+<p>The graph has an entry point. Bitcoin has no formal consensus specification adopted by the network, so the behavior of one codebase defines the rules, and every other concentration on the rule-making side inherits that fact. Block production is a second front, where miners can move on economics today. Fixing the entry point first makes each later fix cheaper. Fixes applied downstream while the entry point stands tend to fade. Knots, a Core-derived client, peaked near a quarter of reachable nodes in September 2025. When its dispute with Core escalated, the only exit its maintainer had left was a proof-of-work hard fork off Bitcoin, and Knots now runs under a tenth of reachable Bitcoin nodes.</p>
+<p>This piece is the map. The execution plan, with sequence, cost, and timeline, is in <em><a href="/articles/making-core-irrelevant">Making Core Irrelevant</a></em>.</p>
+<hr>
+<h2 id="ii-one-dominant-player-per-layer">II. One Dominant Player Per Layer</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Dominant player</th>
+<th>Share</th>
+<th>What is measured</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node software</td>
+<td>Bitcoin Core</td>
+<td>~90%</td>
+<td>Reachable nodes, November 2026</td>
+</tr>
+<tr>
+<td>Merging</td>
+<td>One of six key holders, Brink-funded</td>
+<td>Half of all PRs</td>
+<td>2025, per Brink's own report</td>
+</tr>
+<tr>
+<td>ASIC manufacturing</td>
+<td>Bitmain, on TSMC fabs</td>
+<td>~82%</td>
+<td>Cambridge survey, 2024 data</td>
+</tr>
+<tr>
+<td>US spot ETF custody</td>
+<td>Coinbase</td>
+<td>~85%</td>
+<td>Share of ETF-held bitcoin</td>
+</tr>
+<tr>
+<td>Lightning</td>
+<td>LND</td>
+<td>~84%</td>
+<td>Public nodes and capacity</td>
+</tr>
+<tr>
+<td>Hashrate</td>
+<td>Foundry and AntPool</td>
+<td>~48%</td>
+<td>Top two pools, 7-day window</td>
+</tr>
+</tbody></table>
+<p>Several of these numbers need care. Reachable-node share is the only node figure anyone publishes. Nobody measures what exchanges, custodians, and payment processors actually run, and that economic-node share is the figure that matters in a fork. The Bitmain share comes from 2024 survey data, and the competitors have mostly shrunk since. US spot ETFs hold roughly 6% of supply, so Coinbase's custody share describes a concentrated slice of the economy. The fork decision for that slice sits with the fund sponsors. BlackRock's IBIT prospectus says that in a hard fork the sponsor shall determine which network counts, and Bitwise's prospectus carries similar language. Coinbase holds the keys for most of those funds, and a few sponsors hold the choice.</p>
+<p>None of this needs coordination to happen. Defaults, economies of scale, and the cost of being different produce one dominant player per layer whenever nothing pushes back. The structural logic is in <em><a href="/articles/bitcoin-social-capture">The Social Layer Is the Attack Surface</a></em>, and the merge and funding evidence is in <em><a href="/articles/bitcoin-governance">Who Controls Bitcoin</a></em> and <em><a href="/articles/bitcoin-has-governance">Bitcoin Has Governance, and It Is an Informal Oligarchy</a></em>.</p>
+<hr>
+<h2 id="iii-the-graph">III. The Graph</h2>
+<p>Two tracks run through it.</p>
+<pre><code>IMPLEMENTATION TRACK
+No adopted spec
+  → Core's behavior defines the rules
+    → near-monoculture of one lineage
+      → six merge keys carry network-wide weight
+        → defaults that custodians and exchanges run
+          → fork-choice weight concentrated by default
+
+BLOCK-PRODUCTION TRACK
+Stratum V1 and custodial FPPS payouts
+  → pool operators choose every transaction
+    → two pools near half of hashrate
+      → template filtering reachable by regulators
+
+BOTH TRACKS MEET AT
+Economically significant nodes
+  → funding, reviewer pool, upgrade governance, Lightning
+</code></pre>
+<p><strong>The implementation track.</strong> The March 2013 chain split shows the entry point working. Bitcoin 0.8 switched databases, and nodes still running 0.7 rejected a large block the new version accepted. Gavin Andresen's post-mortem in BIP 50 found that the Berkeley DB lock configuration in older versions "implicitly had become a network consensus rule." Nobody had written that rule down or decided on it. It was a database setting, and because the software was the only definition of Bitcoin, the setting became Bitcoin. The consensus rules are a small part of that software, about 7% of Core 32.1 by line count according to <em><a href="/articles/the-rules-are-7-percent">The Rules Are 7% of the Program</a></em>, and the rest of the program carries the same authority by default.</p>
+<p>CVE-2018-17144 shows the price of that arrangement. An optimization in Core 0.14.0 skipped a check that was thought redundant. A rewrite in 0.15.0 changed what happened when that check would have fired, and the result was a bug that could create coins from nothing. The inflation case affected 0.15.x through 0.16.2, about a year of releases, until it was reported on September 17, 2018 and fixed in 0.16.3 the next day. No block ever exploited it, so finding it took someone reading the code. The danger lay in what an exploit would have done. Every node would have accepted the inflating block, because every node ran the same code. An independently written implementation without the same defect would have rejected that block, and a split between the two would have exposed the exploit at once. A monoculture has one codebase, one review pool, one merge queue, and nothing to catch what all three miss.</p>
+<p>The same keys reach further than most operators notice. Core ships hardcoded <code>assumevalid</code> and <code>assumeutxo</code> values that let new nodes skip parts of historical validation. Trusting those values means trusting the release process that chose them, the developers who proposed them, the reviewers who checked them, and the signatures on the binary. <em><a href="/articles/dont-trust-verify">Don't Trust, Verify</a></em> covers the same failure mode in hardware wallets, where reputation stood in for an audit. Six people can merge the change that sets them, and they live in a handful of jurisdictions. The Samourai prosecution, which ended in prison sentences for the founders of a non-custodial wallet, showed that US prosecutors will charge the people who write Bitcoin software. Replacing those six would not change the shape, for reasons laid out in <em><a href="/articles/the-vertical-layer-problem">The Vertical Layer Problem</a></em>.</p>
+<p><strong>The block-production track.</strong> Under Stratum V1, which most hashrate still uses, the pool operator builds the block template and the miner only hashes it. Under FPPS, the pool also holds the miner's earnings. Foundry and AntPool together hold close to half of hashrate. An operator that can be reached by a regulator can be told which transactions to leave out, and F2Pool has already filtered transactions once before reversing under public pressure.</p>
+<p><strong>Where they meet.</strong> Both tracks lead to the same place. Protocol changes stick when economically significant nodes enforce them, and those nodes run whatever ships by default. Downstream of that sit four more concentrations. Funding follows the implementation people run. The reviewer pool shrinks to whoever the dominant project accepts, and <em><a href="/articles/what-bitcoins-stalled-proposals-tell-you">What Bitcoin's Stalled Proposals Tell You</a></em> lists the research-complete work that never cleared it. Upgrade governance runs through one merge process, which matters most for decisions like the BIP-361 draft to freeze quantum-vulnerable coins, the subject of <em><a href="/proposals/quantum-adoption">Getting a Quantum Upgrade Adopted Is a Security Problem</a></em>. Lightning repeats the pattern one layer up, with LND at about 84%.</p>
+<hr>
+<h2 id="iv-where-the-fix-starts">IV. Where the Fix Starts</h2>
+<p><strong>A specification.</strong> The Orange Paper is a mathematical specification of Bitcoin's consensus rules, written to be implementation-agnostic. Its purpose is to let any implementation be checked for equivalence against a definition that no single codebase owns. The case for a readable specification as governance infrastructure is in <em><a href="/articles/why-bitcoin-needs-a-specification">Why Bitcoin Needs a Specification That Humans Can Read</a></em>.</p>
+<p><strong>A verified implementation.</strong> Bitcoin Commons is a from-scratch Rust node built from that specification. It has replayed more than 900,000 blocks against Core with zero divergence (<a href="https://docs.btcdecoded.org/blvm/development/differential-testing.html">differential testing record</a>), and the Specification Lock uses Z3 to check annotated code paths against the Orange Paper on merge. Commons is currently the only implementation verified against a formal consensus specification. btcd and libbitcoin are older independent implementations with documented consensus gaps, covered in <em><a href="/articles/governance-paralysis-was-the-victory">Governance Paralysis Was The Victory</a></em>. The specification is public, so any implementation, existing or new, can be checked against it, and the network needs more than one that passes. The <a href="https://thebitcoincommons.org/ecosystem.html">Bitcoin Commons ecosystem page</a> compares node implementations by who governs each one, how far its checks go, and what its code looks like.</p>
+<p><strong>Intersection validation as the way in.</strong> A pool can build templates with an independent node and broadcast only blocks that Core also accepts. Core keeps a veto during that stage, so it counts as a transition step and not as hashrate that has left Core. Each block still has to pass two independently written rule checks before it reaches the network, which stops a block that either one would wrongly accept, and it lets an operator build a record without taking on split risk.</p>
+<p><strong>Block production moves on economics.</strong> Fees are about 0.63% of miner revenue in 2026, and Core 31 already ships cluster mempool, so a better node offers miners almost no margin from template construction. Payout terms are where the money is. AntPool and F2Pool list 4% on FPPS, and Foundry builds its fee into the payout rate. A gap of two or three points is several times the network's entire fee share of miner income.</p>
+<p>Template control already exists. Stratum V2 job declaration runs in production at DMND, Braiins, and ckpool, and MARA mined its first Stratum V2 block in November 2026. In May 2026, pools with roughly three quarters of hashrate joined the Stratum V2 Working Group, while general user access lagged behind the announcement. The tools are ready, and adoption is what remains.</p>
+<p>Ocean showed that miners want template control and non-custodial payouts. Its founder's departure in August 2026 showed how much an operator-run pool depends on the people at the top.</p>
+<p><strong>GridPool removes the operator.</strong> <a href="https://gridpool.net">GridPool</a> is a reward-sharing protocol for miners who build their own templates. It runs no sharechain and no pool wallet. Miners submit high-difficulty proofs, each block found by a participant pays out from its coinbase across the current set of top proofs, and the finder takes the first slot. DATUM is the preferred connection, with each miner running DATUM against its own GridPool node. Because payouts come from the coinbase, there is no reserve to fund and no custodian to pressure. GridPool is in public beta with a mainnet soft launch and does not yet publish network hashrate, so its design is ahead of its record.</p>
+<p>GridPool's reward sharing, DATUM template control, and an independent node as the template source together multiply both template builders and implementations in a single stack. The order, cost, and timeline for putting that stack in front of the 2028 halving are in <em><a href="/articles/making-core-irrelevant">Making Core Irrelevant</a></em>.</p>
+<hr>
+<h2 id="v-the-50-line">V. The 50% Line</h2>
+<p>In 2013 the bug sat in the minority. Version 0.7 carried the database limit that rejected a valid block, and version 0.8, with about 60% of hashrate, accepted it. A stricter rule never resolves itself, because nodes enforcing it will not reorganize onto a chain they consider invalid, so the split held. Most ordinary users, and the services built on bitcoind, were still on 0.7. The developers chose that side, BTC Guild and Slush downgraded their pools by hand, and the network converged about six hours after the split began. The deciding weight was where the economy ran, and hashrate followed it. A few pool operators could move fast because hashrate was concentrated, and that same concentration showed who held the power to move.</p>
+<p>Two kinds of bug set the threshold. A client that accepts an invalid block gets its blocks orphaned when it holds a minority of hashrate, and it takes the longest chain with it when it holds a majority. A client that rejects a valid block splits its own users off onto a separate chain, whatever its share. In both cases a minority client keeps the damage with its own users. Under a monoculture, every bug lands on everyone.</p>
+<p>Two targets follow. No implementation should run a majority of hashrate. No implementation should run a majority of economically significant nodes. On the block-production side, a third target is the share of hashrate that builds its own templates.</p>
+<hr>
+<h2 id="vi-the-case-against-plurality">VI. The Case Against Plurality</h2>
+<p>The strongest objections deserve answers in the words of the people who made them. Eight more common defenses of the current arrangement are answered in <em><a href="/articles/bitcoin-core-the-biggest-fallacies">Bitcoin Core: The Biggest Fallacies</a></em>.</p>
+<p><strong>Satoshi's lockstep warning.</strong> In June 2010, Satoshi doubted that "a second, compatible implementation of Bitcoin will ever be a good idea," because every node has to reach identical results in lockstep. The concern is real, and it is the problem a formal specification and full-chain differential replay exist to solve. The 2013 split also shows that lockstep can fail inside a single codebase, between two of its own versions, when nothing outside the code defines the rules.</p>
+<p><strong>Versions already provide diversity.</strong> In 2022, Ava Chow argued on Bitcointalk that different versions of Core already behave like alternative implementations and have had consensus bugs of their own, so users get diversity by choosing when to upgrade. That supports the diagnosis, since version drift is what caused 2013. It fails as a remedy. Every version comes out of the same merge process with the same keys, so the code varies while the governance does not.</p>
+<p><strong>The kernel library.</strong> Extracting Core's consensus code into a library that other software can link against reduces duplicated work and lowers the chance of divergence. The consensus code still lives in Core's lineage and passes through Core's merge queue, so it addresses the engineering surface and leaves the governance concentration where it was.</p>
+<p><strong>A minority client's bug costs its miners.</strong> Under plurality, a pool running a buggy minority client loses the blocks it mines on the wrong side. That cost is real and falls on the operator who chose the client. Under the current arrangement, the same bug in the only client falls on everyone. Intersection validation covers the transition until a second implementation has a long enough record to run on its own.</p>
+<hr>
+<h2 id="vii-what-this-does-not-fix">VII. What This Does Not Fix</h2>
+<p>Some concentrations sit outside anything Bitcoin's software or pools can reach.</p>
+<p><strong>ASIC manufacturing.</strong> Bitmain's share and its dependence on TSMC are a hardware supply chain problem. Open firmware and open mining hardware efforts exist, and so far none has changed the share.</p>
+<p><strong>Fiat on-ramps.</strong> Regulated exchanges and banking access gate who can enter at all. That is a jurisdictional problem with jurisdictional answers.</p>
+<p><strong>The security budget.</strong> Miners earned 912 BTC in fees in 2026 through mid-November, against 1,720 BTC in all of 2025. The 2028 halving cuts the subsidy in half again. By August 2026, hashrate had fallen about a third from its October 2025 level while public miners shifted capital to AI infrastructure. Whether that exit concentrates the remaining hashrate further is an open question, and pool-share data over the next two years will answer it.</p>
+<p><strong>Lightning.</strong> Lightning has a written specification in the BOLTs and several independent implementations, and LND still holds about 84% of the network. A specification makes plurality possible without producing it. Adoption still depends on economics and defaults, so the block-production track and the institutional work have to run alongside the implementation work.</p>
+<p><strong>Coin distribution.</strong> Early holdings and large treasuries carry economic weight that no protocol change should touch.</p>
+<hr>
+<h2 id="viii-what-to-measure">VIII. What to Measure</h2>
+<p>Progress shows up in a small set of numbers. Implementation share of hashrate and of economically significant nodes, each against the 50% line. The share of hashrate that builds its own templates. Merge keys and independent funders per implementation. The largest custodian's share of institutionally held bitcoin, and the largest Lightning implementation's share of capacity.</p>
+<p>Economic-node share has no public measurement today. Exchanges, custodians, and payment processors do not report what they run. Voluntary disclosure, published in a common format, would give the network its first real reading, and building that disclosure is part of the work.</p>
+<p>Each group that reads this can move one of those numbers.</p>
+<ul>
+<li><strong>Node operators</strong> can run an independently written implementation alongside Core and report divergences.</li>
+<li><strong>Miners</strong> can build their own templates through job declaration or DATUM and point them at a non-custodial payout protocol such as GridPool.</li>
+<li><strong>Exchanges and payment processors</strong> can run an alternative implementation in intersection mode beside production and disclose what they run. <em><a href="/articles/who-governs-bitcoins-code">Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask</a></em> covers the diligence questions their boards are not yet asking.</li>
+<li><strong>Funders</strong> can split grants across implementations by their share of use, so that money follows adoption and the review pool grows instead of being divided.</li>
+</ul>
+<p>Hashrate share and economic-node share can move on separate clocks, and either one crossing a meaningful threshold makes the other cheaper to move.</p>
+<hr>
+<h2 id="further-reading">Further Reading</h2>
+<h3 id="on-secsov-com">On secsov.com</h3>
+<ul>
+<li><em><a href="/articles/making-core-irrelevant">Making Core Irrelevant</a></em>: the execution plan, sequence, cost, and timeline through the 2028 halving</li>
+<li><em><a href="/articles/bitcoin-governance">Who Controls Bitcoin</a></em>: merge concentration, funding map, and personnel history</li>
+<li><em><a href="/articles/bitcoin-has-governance">Bitcoin Has Governance, and It Is an Informal Oligarchy</a></em>: who holds merge keys and what the deployment layer can refuse</li>
+<li><em><a href="/articles/bitcoin-social-capture">The Social Layer Is the Attack Surface</a></em>: why concentration needs no coordinated intent</li>
+<li><em><a href="/articles/the-vertical-layer-problem">The Vertical Layer Problem</a></em>: why replacing maintainers rebuilds the same hierarchy</li>
+<li><em><a href="/articles/the-rules-are-7-percent">The Rules Are 7% of the Program</a></em>: consensus as a share of Core's code</li>
+<li><em><a href="/articles/why-bitcoin-needs-a-specification">Why Bitcoin Needs a Specification That Humans Can Read</a></em>: the Orange Paper and verification as governance</li>
+<li><em><a href="/articles/bitcoin-governance-argument-map">Bitcoin Governance: Argument Map</a></em>: numbered arguments for debate</li>
+<li><em><a href="/articles/bitcoin-core-the-biggest-fallacies">Bitcoin Core: The Biggest Fallacies</a></em>: refutations of common monopoly defenses</li>
+<li><em><a href="/articles/governance-paralysis-was-the-victory">Governance Paralysis Was The Victory</a></em>: the blocksize war outcome and prior alternatives</li>
+<li><em><a href="/articles/what-bitcoins-stalled-proposals-tell-you">What Bitcoin's Stalled Proposals Tell You</a></em>: research-complete work that never shipped</li>
+<li><em><a href="/articles/who-governs-bitcoins-code">Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask</a></em>: the institutional diligence gap</li>
+<li><em><a href="/articles/dont-trust-verify">Don't Trust, Verify</a></em>: reputation standing in for audit</li>
+<li><em><a href="/proposals/quantum-adoption">Getting a Quantum Upgrade Adopted Is a Security Problem</a></em>: upgrade governance under a migration deadline</li>
+</ul>
+<hr>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki">BIP 50: March 2013 Chain Fork Post-Mortem</a></li>
+<li><a href="https://bitcoinops.org/en/topics/cve-2018-17144/">Bitcoin Optech: CVE-2018-17144</a></li>
+<li><a href="https://github.com/bitcoin/bitcoin/pull/9484">Bitcoin Core PR #9484: Introduce assumevalid</a></li>
+<li><a href="https://brink.dev/blog/2026/03/26/engineering-impact-report-2025/">Brink Engineering Impact Report 2025</a></li>
+<li><a href="https://github.com/secsovereign/bitcoin-governance-research">Bitcoin Governance Research</a></li>
+<li><a href="https://github.com/stratum-mining/sv2-spec">Stratum V2 Specification</a></li>
+<li><a href="https://gridpool.net">GridPool</a></li>
+<li><a href="https://thebitcoincommons.org/ecosystem.html">Bitcoin Commons ecosystem page</a></li>
+<li><a href="https://docs.btcdecoded.org/blvm/development/differential-testing.html">Bitcoin Commons differential testing record</a></li>
+<li><a href="https://cryptobriefing.com/bitcoin-miners-lowest-transaction-fees-since-2011/">Crypto Briefing: Bitcoin miners collect lowest yearly transaction fees since 2011</a></li>
+<li><a href="https://cointelegraph.com/news/bitcoin-miners-earn-under-07-of-revenue-from-fees-in-new-10-year-low">Cointelegraph: Bitcoin miners earn under 0.7% of revenue from fees</a></li>
+<li><a href="https://protos.com/if-bitcoin-forks-the-spot-etfs-could-choose-the-winner/">Protos: If Bitcoin forks, spot ETFs could choose the winner</a></li>
+<li><a href="https://www.justice.gov/usao-sdny/pr/founders-samourai-wallet-cryptocurrency-mixing-service-sentenced-five-and-four-years">US Attorney's Office SDNY: Founders of Samourai Wallet sentenced</a></li>
+<li><a href="https://bitcointalk.org/index.php?topic=5406961.msg60597353#msg60597353">Bitcointalk: Why aren't alternative implementations encouraged? (2022)</a></li>
+</ul>
+</article>
+        
+        <div class="article-share-bar" data-share-url="https://secsov.com/articles/bitcoin-decentralization-dependency-graph" data-share-title="Bitcoin Decentralization: The Dependency Graph" data-share-text="Bitcoin Decentralization: The Dependency Graph: How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.">
+        <span class="share-label">Share</span>
+        <div class="article-share-icons"></div>
+    </div>
+    </div>
+    <script src="/share.js"></script>
+    </body>
+</html>
