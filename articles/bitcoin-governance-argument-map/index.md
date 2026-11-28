@@ -508,3 +508,5 @@ For the consensus-vs-policy distinction and which embedding channels consensus c
 ---
 
 *105 arguments across 22 sections. Last updated July 2026.*
+
+*Further reading: [Bitcoin Decentralization: The Dependency Graph](/articles/bitcoin-decentralization-dependency-graph).*

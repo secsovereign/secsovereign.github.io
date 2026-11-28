@@ -132,6 +132,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, and
 - [The Vertical Layer Problem (Markdown source)](https://secsov.com/articles/the-vertical-layer-problem/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [The Rules Are 7% of the Program (Markdown source)](https://secsov.com/articles/the-rules-are-7-percent/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask (Markdown source)](https://secsov.com/articles/who-governs-bitcoins-code/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
+- [Bitcoin Decentralization: The Dependency Graph (Markdown source)](https://secsov.com/articles/bitcoin-decentralization-dependency-graph/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Bitcoin Has Governance, and It Is an Informal Oligarchy (Markdown source)](https://secsov.com/articles/bitcoin-has-governance/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Static Per-Output Miner Fee (Markdown source)](https://secsov.com/bips/static-per-output-miner-fee/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
 - [Dynamic Escalation of the Per-Output Miner Fee (Markdown source)](https://secsov.com/bips/dynamic-escalation-per-output-fee/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
