@@ -5501,8 +5501,9 @@ Correction dated 2026-11-11. The review-series baseline in this article was 2016
 - [IV. Where the Fix Starts](#iv-where-the-fix-starts)
 - [V. The 50% Line](#v-the-50-line)
 - [VI. The Case Against Plurality](#vi-the-case-against-plurality)
-- [VII. What This Does Not Fix](#vii-what-this-does-not-fix)
+- [VII. What Comes Later](#vii-what-comes-later)
 - [VIII. What to Measure](#viii-what-to-measure)
+- [IX. At Every Scale](#ix-at-every-scale)
 - [Further Reading](#further-reading)
 - [Sources](#sources)
 
@@ -5511,6 +5512,8 @@ Correction dated 2026-11-11. The review-series baseline in this article was 2016
 ## I. The Claim
 
 Bitcoin's centralization problems are usually listed as separate complaints about pools, custodians, Core, ASICs, and Lightning hubs. Most of them behave as a graph. Each concentration rests on another one beneath it, and a fix applied at the wrong layer drifts back toward the default because the layer underneath keeps producing it.
+
+Bitcoin's product is agreement. The only layer everyone has to share is consensus, defined by a formal specification, and everything above it should be able to compete and fork. Bitcoin is capturable through its chokepoints, and I treat the dependency graph as the order in which those chokepoints get removed.
 
 The graph has an entry point. Bitcoin has no formal consensus specification adopted by the network, so the behavior of one codebase defines the rules, and every other concentration on the rule-making side inherits that fact. Block production is a second front, where miners can move on economics today. Fixing the entry point first makes each later fix cheaper. Fixes applied downstream while the entry point stands tend to fade. Knots, a Core-derived client, peaked near a quarter of reachable nodes in September 2025. When its dispute with Core escalated, the only exit its maintainer had left was a proof-of-work hard fork off Bitcoin, and Knots now runs under a tenth of reachable Bitcoin nodes.
 
@@ -5577,6 +5580,10 @@ The same keys reach further than most operators notice. Core ships hardcoded `as
 
 **A verified implementation.** BLVM is a from-scratch Rust node built from that specification. It has replayed more than 900,000 blocks against Core with zero divergence ([differential testing record](https://docs.btcdecoded.org/blvm/development/differential-testing.html)), and the Specification Lock uses Z3 to check annotated code paths against the Orange Paper on merge. BLVM is currently the only implementation verified against a formal consensus specification. btcd and libbitcoin are older independent implementations with documented consensus gaps, covered in *[Governance Paralysis Was The Victory](/articles/governance-paralysis-was-the-victory)*. The specification is public, so any implementation, existing or new, can be checked against it, and the network needs more than one that passes. The [Bitcoin Commons ecosystem page](https://thebitcoincommons.org/ecosystem.html) compares node implementations by who governs each one, how far its checks go, and what its code looks like.
 
+With Bitcoin Commons as the specification and the governance model, and with BLVM as the node built against them, an economic coalition can fork the node. Exchanges, payment processors, and credit unions can run those forks under their own governance and their own keys, sharing only the consensus crate and the spec. A coalition that gets captured can be forked away from, so capturing any one of them stops paying. That replaces one monolith with coordinated plurality, and the coalitions stay on one consensus rather than breaking into incompatible networks.
+
+Core's leverage rests on scarce review, because few people can safely reason about a large, unspecified codebase, and whoever funds that pool controls what ships. A formally specified, spec-locked, modular codebase gives AI a bounded surface to work against, so review becomes abundant and checkable. An attacker gets one use of each bug, while every fix, regression test, and proof stays permanent, and defense compounds across that record. The same shift makes independent implementations cheap to build, and coverage of the spec, not age, decides when one is safe to carry economic weight.
+
 **Intersection validation as the way in.** A pool can build templates with an independent node and broadcast only blocks that Core also accepts. Core keeps a veto during that stage, so it counts as a transition step and not as hashrate that has left Core. Each block still has to pass two independently written rule checks before it reaches the network, which stops a block that either one would wrongly accept, and it lets an operator build a record without taking on split risk.
 
 **Block production moves on economics.** Fees are about 0.63% of miner revenue in 2026, and Core 31 already ships cluster mempool, so a better node offers miners almost no margin from template construction. Payout terms are where the money is. AntPool and F2Pool list 4% on FPPS, and Foundry builds its fee into the payout rate. A gap of two or three points is several times the network's entire fee share of miner income.
@@ -5615,11 +5622,9 @@ The strongest objections deserve answers in the words of the people who made the
 
 ---
 
-## VII. What This Does Not Fix
+## VII. What Comes Later
 
 Some concentrations sit outside anything Bitcoin's software or pools can reach.
-
-**ASIC manufacturing.** Bitmain's share and its dependence on TSMC are a hardware supply chain problem. Open firmware and open mining hardware efforts exist, and so far none has changed the share.
 
 **Fiat on-ramps.** Regulated exchanges and banking access gate who can enter at all. That is a jurisdictional problem with jurisdictional answers.
 
@@ -5628,6 +5633,8 @@ Some concentrations sit outside anything Bitcoin's software or pools can reach.
 **Lightning.** Lightning has a written specification in the BOLTs and several independent implementations, and LND still holds about 84% of the network. A specification makes plurality possible without producing it. Adoption still depends on economics and defaults, so the block-production track and the institutional work have to run alongside the implementation work.
 
 **Coin distribution.** Early holdings and large treasuries carry economic weight that no protocol change should touch.
+
+**The physical layer.** Bitmain's share and its dependence on TSMC are a hardware supply chain problem. Open firmware and open mining hardware efforts exist, and so far none has changed the share. I place this layer last in the same graph, on a robotics timeline rather than a governance one. If robotics pushes the cost of labor, manufacturing, and chip fabrication down, ASIC concentration loosens over time. Cheaper hardware reaches large miners too, and difficulty absorbs efficiency gains, so home mining wins where energy is cheap or its heat has value, and cheaper hardware widens that niche.
 
 ---
 
@@ -5645,6 +5652,16 @@ Each group that reads this can move one of those numbers.
 - **Funders** can split grants across implementations by their share of use, so that money follows adoption and the review pool grows instead of being divided.
 
 Hashrate share and economic-node share can move on separate clocks, and either one crossing a meaningful threshold makes the other cheaper to move.
+
+---
+
+## IX. At Every Scale
+
+The same structure repeats at every scale. One minimal shared agreement holds the layer everyone must share, and everything above it stays forkable.
+
+I call the general model cryptographic polycentrism, overlapping self-governing commons built on Ostrom's principles and enforced by cryptography instead of trust, and Bitcoin Commons is the first working instance of it.
+
+The physical commons that robotics and autonomous production will need to manage, such as energy, materials, manufacturing, compute, and infrastructure, face the same coordination problem, and Bitcoin is the settlement layer they share. Commons is the reference pattern other commons fork, not a central coordinator, because a single coordinator would be a new chokepoint. Because it is operational first, formally specified, and capture-resistant, it becomes the natural focal point when autonomous production needs a way to coordinate.
 
 ---
 
