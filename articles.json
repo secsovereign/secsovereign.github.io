@@ -143,7 +143,8 @@
       "slug": "bitcoin-decentralization-dependency-graph",
       "title": "Bitcoin Decentralization: The Dependency Graph",
       "description": "How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.",
-      "published": "2026-11-28"
+      "published": "2026-11-28",
+      "updated": "2026-11-29"
     },
     {
       "slug": "bitcoin-has-governance",
