@@ -880,7 +880,8 @@ const LLMS_SECTIONS = [
   {
     title: 'Start here',
     links: [
-      { title: 'Homepage', url: `${SITE}/`, note: 'Author bio, expertise, project disclosures, links to writing and proposals.' },
+      { title: 'Homepage', url: `${SITE}/`, note: 'Author bio, expertise, project disclosures, links to writing, proposals, and the relationship map.' },
+      { title: 'Bitcoin Relationship Map', url: `${SITE}/map`, note: 'Sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality. The interactive graph is the page. A static image is at /map/card.png.' },
       { title: 'Article index', url: `${SITE}/articles`, note: 'Curated list of all long-form articles with one-line summaries.' },
       { title: 'Proposal index', url: `${SITE}/proposals`, note: 'Protocol pre-proposals and work offered to a named funder.' },
       { title: 'BIP filter', url: `${SITE}/bips`, note: 'BIP-only filter of /proposals. Not numbered or submitted to the BIP process.' },
@@ -960,7 +961,7 @@ function buildLlmsTxt(articles, bips, proposals) {
     '',
     '> Josh "Secure Sovereign" — Bitcoin builder, governance researcher, and Certified Bitcoin Professional (CBP). Long-form writing on Bitcoin Core governance capture, blockspace policy, consensus engineering, and monetary sovereignty. Bitcoin holder since 2010.',
     '',
-    'This site publishes **long-form reference articles**, **BIP pre-proposals**, and **work proposals**. The homepage (`https://secsov.com/`) contains author bio and disclosures — **article text lives at `/articles/{slug}`**, BIP text at `/bips/{slug}`, proposals at `/proposals/{slug}`. Fetch each URL below, or use `https://secsov.com/llms-full.txt` for all articles and BIP pre-proposals in one file.',
+    'This site publishes **long-form reference articles**, **BIP pre-proposals**, **work proposals**, and a **sourced Bitcoin relationship map** at `https://secsov.com/map`. The homepage (`https://secsov.com/`) contains author bio and disclosures — **article text lives at `/articles/{slug}`**, BIP text at `/bips/{slug}`, proposals at `/proposals/{slug}`. Fetch each URL below, or use `https://secsov.com/llms-full.txt` for all articles and BIP pre-proposals in one file.',
     '',
     '**URL patterns** (no trailing slash required; GitHub Pages may redirect):',
     '',
@@ -1170,6 +1171,7 @@ function build404(articles) {
 function buildSitemap(articles, bips, proposals) {
   const entries = [
     { loc: `${SITE}/` },
+    { loc: `${SITE}/map` },
     { loc: `${SITE}/articles` },
     { loc: `${SITE}/proposals` },
     { loc: `${SITE}/bips` },
