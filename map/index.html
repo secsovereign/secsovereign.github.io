@@ -26,15 +26,18 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="/map/graph.css?b=51" rel="stylesheet">
+<link href="/map/graph.css?b=53" rel="stylesheet">
 </head>
 <body>
 <div class="app">
   <header>
     <a class="back" href="/">&larr; Home</a>
     <h1>Bitcoin Relationship Map</h1>
+    <details class="info">
+      <summary aria-label="About this reading">i</summary>
+      <p class="notice">This map is a reading of public pages and filings. It is incomplete, and it can be wrong. A citation records what that page says. It is not a finding of misconduct, and it is not legal, financial, or investment advice.</p>
+    </details>
     <p class="lede">Every link cites a page or a filing. Search a name, or select a point. Click it again, or Clear, to drop it. Scroll to zoom, drag to pan.</p>
-    <p class="notice">This map is a reading of public pages and filings. It is incomplete, and it can be wrong. A citation records what that page says. It is not a finding of misconduct, and it is not legal, financial, or investment advice.</p>
     <p class="counts" id="counts">Loading the map</p>
     <div class="search">
       <input id="q" type="search" placeholder="Search a person or organization" autocomplete="off" enterkeyhint="search" aria-label="Search the map" aria-controls="results" aria-autocomplete="list">
