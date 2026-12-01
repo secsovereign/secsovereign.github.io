@@ -79,14 +79,6 @@ header {
 }
 .back:hover { color: var(--primary); }
 h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-space: nowrap; }
-.lede {
-  flex: 1 0 100%;
-  order: 5;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--text-muted);
-}
 .info {
   position: relative;
   flex: 0 0 auto;
@@ -102,14 +94,13 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
   border-radius: 50%;
   list-style: none;
   font-size: 13px;
-  font-style: italic;
   font-weight: 700;
   color: var(--text-muted);
 }
 .info summary::-webkit-details-marker { display: none; }
 .info summary:hover { color: var(--primary); border-color: var(--primary); }
-.info:not([open]) .notice { display: none; }
-.info .notice {
+.info:not([open]) .panel { display: none; }
+.info .panel {
   position: fixed;
   z-index: 9;
   top: 46px;
@@ -125,6 +116,9 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
   line-height: 1.4;
   color: var(--text-muted);
 }
+.info .panel p { margin: 0 0 8px; }
+.info .panel p:last-child { margin-bottom: 0; }
+.info .panel a { color: var(--primary); }
 .counts { margin: 0; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
 .search { position: relative; margin-left: auto; flex: 1 1 240px; max-width: 420px; }
 .search input {

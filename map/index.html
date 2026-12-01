@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="/map/graph.css?b=53" rel="stylesheet">
+<link href="/map/graph.css?b=54" rel="stylesheet">
 </head>
 <body>
 <div class="app">
@@ -34,10 +34,19 @@
     <a class="back" href="/">&larr; Home</a>
     <h1>Bitcoin Relationship Map</h1>
     <details class="info">
-      <summary aria-label="About this reading">i</summary>
-      <p class="notice">This map is a reading of public pages and filings. It is incomplete, and it can be wrong. A citation records what that page says. It is not a finding of misconduct, and it is not legal, financial, or investment advice.</p>
+      <summary aria-label="How to read this map">i</summary>
+      <div class="panel">
+        <p class="lede">Every link cites a page or a filing. Search a name, or select a point. Click it again, or Clear, to drop it. Scroll to zoom, drag to pan.</p>
+        <p>This map is a reading of public pages and filings. It is incomplete, and it can be wrong. A citation records what that page says. It is not a finding of misconduct, and it is not legal, financial, or investment advice.</p>
+      </div>
     </details>
-    <p class="lede">Every link cites a page or a filing. Search a name, or select a point. Click it again, or Clear, to drop it. Scroll to zoom, drag to pan.</p>
+    <details class="info">
+      <summary aria-label="Who made this map">A</summary>
+      <div class="panel">
+        <p>Made by Josh for <a href="/">Secure Sovereign</a>.</p>
+        <p>This reading was compiled on December 1, 2026. <a href="https://btcdecoded.org" target="_blank" rel="noopener noreferrer">BTCDecoded Intelligence</a> was the research index used while compiling it, including mailing lists, GitHub records, IRC, and BIPs. Each line on the map cites the page or filing it rests on. The Method tab records how a line is drawn.</p>
+      </div>
+    </details>
     <p class="counts" id="counts">Loading the map</p>
     <div class="search">
       <input id="q" type="search" placeholder="Search a person or organization" autocomplete="off" enterkeyhint="search" aria-label="Search the map" aria-controls="results" aria-autocomplete="list">
@@ -80,6 +89,16 @@
     <div class="pane" id="pane" role="tabpanel"></div>
   </aside>
 </div>
+<script>
+document.querySelectorAll("header details.info").forEach((d) => {
+  d.addEventListener("toggle", () => {
+    if (!d.open) return;
+    document.querySelectorAll("header details.info").forEach((other) => {
+      if (other !== d) other.open = false;
+    });
+  });
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="/map/graph.js?b=115"></script>
 </body>
