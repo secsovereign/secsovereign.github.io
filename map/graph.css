@@ -79,14 +79,15 @@ header {
 }
 .back:hover { color: var(--primary); }
 h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-space: nowrap; }
-.lede {
+.lede, .notice {
   flex: 1 0 100%;
-  order: 5;
   margin: 0;
   font-size: 12px;
   line-height: 1.4;
   color: var(--text-muted);
 }
+.lede { order: 5; }
+.notice { order: 6; }
 .counts { margin: 0; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
 .search { position: relative; margin-left: auto; flex: 1 1 240px; max-width: 420px; }
 .search input {
