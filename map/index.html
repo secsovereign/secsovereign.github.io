@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Relationship Map | SecureSovereign</title>
+<meta name="description" content="A sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality.">
+<link rel="canonical" href="https://secsov.com/map">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bitcoin Relationship Map | SecureSovereign">
+<meta property="og:description" content="A sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing.">
+<meta property="og:url" content="https://secsov.com/map">
+<meta property="og:image" content="https://secsov.com/map/card.png">
+<meta property="og:image:alt" content="The Bitcoin relationship map, a dark graph of people and organizations">
+<meta property="og:site_name" content="SecureSovereign">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Relationship Map | SecureSovereign">
+<meta name="twitter:description" content="A sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing.">
+<meta name="twitter:image" content="https://secsov.com/map/card.png">
+<meta name="twitter:image:alt" content="The Bitcoin relationship map, a dark graph of people and organizations">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Bitcoin Relationship Map","description":"A sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality.","url":"https://secsov.com/map","image":"https://secsov.com/map/card.png","creator":{"@type":"Person","name":"Josh","url":"https://secsov.com/"},"isPartOf":{"@type":"WebSite","name":"SecureSovereign","url":"https://secsov.com/"},"keywords":["Bitcoin","governance","funding","mining pools","hardware wallets","Lightning"]}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="/map/graph.css?b=49" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="back" href="/">&larr; Home</a>
+    <h1>Bitcoin Relationship Map</h1>
+    <p class="lede">Every link cites a page or a filing. Search a name, or select a point. Scroll to zoom, drag to pan.</p>
+    <p class="counts" id="counts">Loading the map</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search a person or organization" autocomplete="off" enterkeyhint="search" aria-label="Search the map" aria-controls="results" aria-autocomplete="list">
+      <button type="button" id="qclear" class="qclear" hidden aria-label="Clear search">&times;</button>
+      <div class="results" id="results" role="listbox" hidden></div>
+    </div>
+  </header>
+  <div class="cats" id="cats" role="toolbar" aria-label="Show or hide categories"><span class="cats-label">Show</span></div>
+  <section class="stage">
+    <div id="graph">
+      <canvas id="cv"></canvas>
+      <a class="credit" href="https://btcdecoded.org" target="_blank" rel="noopener noreferrer">Powered by <strong>BTCDecoded</strong></a>
+      <div class="float">
+        <button type="button" id="filterBtn" aria-expanded="false" aria-controls="filterPop">Filters</button>
+        <button type="button" id="isolate" hidden>Neighbors</button>
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="zfit">Fit</button>
+        <button type="button" class="desk" id="pin" disabled>Pin</button>
+        <button type="button" class="desk" id="unpin" disabled>Unpin all</button>
+      </div>
+      <div class="pop" id="filterPop" hidden>
+        <div class="pop-head">
+          <strong>Edges and sources</strong>
+          <button type="button" id="resetFilters" class="btn">Reset</button>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <p class="hint" id="hint">Loading the map.</p>
+      <p class="tip" id="tip" hidden></p>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-find" aria-selected="true">Findings</button>
+      <button type="button" role="tab" id="tab-node" aria-selected="false">Selected</button>
+      <button type="button" role="tab" id="tab-method" aria-selected="false">Method</button>
+    </div>
+    <div class="pane" id="pane" role="tabpanel"></div>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="/map/graph.js?b=51"></script>
+</body>
+</html>
