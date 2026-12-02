@@ -370,6 +370,46 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
   overflow: hidden;
 }
 .row:hover .nm { color: var(--primary); }
+.card {
+  display: block;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #141414;
+}
+.card .top { display: flex; gap: 8px; align-items: baseline; }
+.card .jump {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.card .dir { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; flex: 0 0 auto; }
+.card .nm { color: var(--secondary); }
+.card .jump:hover .nm, .card .jump:focus-visible .nm { color: var(--primary); }
+.card .tier { margin-left: 0; flex: 0 0 auto; }
+.card .mark {
+  flex: 0 0 auto;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8d98a6;
+  border: 1px solid #4e5966;
+  border-radius: 3px;
+  padding: 0 5px;
+}
+.card .lb { margin: 6px 0 0; color: var(--secondary); font-size: 13px; }
+.card .ev { margin: 6px 0 0; color: #d5d5d5; font-size: 13px; }
+.card .src { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.card .src-link { color: var(--primary); margin-right: 8px; }
+.card .src-link:hover { text-decoration: none; }
 ul.plain { margin: 6px 0; padding-left: 18px; }
 ul.plain li { margin: 8px 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0; font-size: 12px; color: var(--text-muted); }
