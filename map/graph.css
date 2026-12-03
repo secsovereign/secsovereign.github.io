@@ -319,6 +319,9 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
 }
 .pane p { margin: 6px 0; }
 .note { color: #d5d5d5; }
+.node-links { margin: 0 0 8px; }
+.node-links a { color: var(--primary); margin-right: 12px; }
+.node-links a:hover { text-decoration: none; }
 .edge-filter {
   width: 100%;
   margin-top: 8px;
@@ -378,7 +381,7 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
   border-radius: 8px;
   background: #141414;
 }
-.card .top { display: flex; gap: 8px; align-items: baseline; }
+.card .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .card .jump {
   display: flex;
   gap: 8px;
@@ -408,8 +411,13 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
 .card .lb { margin: 6px 0 0; color: var(--secondary); font-size: 13px; }
 .card .ev { margin: 6px 0 0; color: #d5d5d5; font-size: 13px; }
 .card .src { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
-.card .src-link { color: var(--primary); margin-right: 8px; }
-.card .src-link:hover { text-decoration: none; }
+.pane a.src-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.pane a.src-link:hover { text-decoration: none; }
 ul.plain { margin: 6px 0; padding-left: 18px; }
 ul.plain li { margin: 8px 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0; font-size: 12px; color: var(--text-muted); }
