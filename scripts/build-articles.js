@@ -330,20 +330,19 @@ function formatArticleDateShort(isoDate) {
   });
 }
 
-function sortArticlesForFeatured(articles) {
-  return [...articles].sort((a, b) => {
-    const da = a.listed || a.updated || a.published || '';
-    const db = b.listed || b.updated || b.published || '';
-    if (!da && !db) return (a.slug || '').localeCompare(b.slug || '');
-    if (!da) return 1;
-    if (!db) return -1;
-    if (da !== db) return db.localeCompare(da);
-    return (a.slug || '').localeCompare(b.slug || '');
-  });
+const FEATURED_SLUGS = [
+  'bitcoin-decentralization-dependency-graph',
+  'making-core-irrelevant',
+  'the-rules-are-7-percent',
+];
+
+function featuredArticles(articles) {
+  const bySlug = new Map(articles.map((article) => [article.slug, article]));
+  return FEATURED_SLUGS.map((slug) => bySlug.get(slug)).filter(Boolean);
 }
 
 function renderHomepageFeaturedList(articles) {
-  const featured = sortArticlesForFeatured(articles).slice(0, 3);
+  const featured = featuredArticles(articles);
   const items = featured.map((a) => {
     const href = articlePath(a.slug);
     const title = escapeHtml(a.title);
@@ -377,8 +376,9 @@ function renderCatalogCard(kicker, items, moreHref, moreLabel) {
 }
 
 function renderHomepageCatalogCards(articles, bips, proposals) {
-  const sorted = sortArticlesByPublished(articles);
-  const moreWriting = sorted.slice(3, 6).map((a) => ({
+  const featured = new Set(FEATURED_SLUGS);
+  const sorted = sortArticlesByPublished(articles).filter((article) => !featured.has(article.slug));
+  const moreWriting = sorted.slice(0, 3).map((a) => ({
     href: articlePath(a.slug),
     title: a.title,
   }));
@@ -991,7 +991,7 @@ function buildLlmsTxt(articles, bips, proposals) {
     '3. [The Vertical Layer Problem](https://secsov.com/articles/the-vertical-layer-problem)',
     '4. [The Adversarial Default](https://secsov.com/articles/the-adversarial-default)',
     '5. [Bitcoin Governance: Argument Map](https://secsov.com/articles/bitcoin-governance-argument-map)',
-    '6. [Making Core Irrelevant](https://secsov.com/articles/making-core-irrelevant)',
+    '6. [What Has to Happen, and in What Order](https://secsov.com/articles/making-core-irrelevant)',
     '',
   ];
 

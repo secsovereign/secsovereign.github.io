@@ -28,7 +28,7 @@ Bitcoin's product is agreement. The only layer everyone has to share is consensu
 
 The graph has an entry point. Bitcoin has no formal consensus specification adopted by the network, so the behavior of one codebase defines the rules, and every other concentration on the rule-making side inherits that fact. Block production is a second front, where miners can move on economics today. Fixing the entry point first makes each later fix cheaper. Fixes applied downstream while the entry point stands tend to fade. Knots, a Core-derived client, peaked near a quarter of reachable nodes in September 2025. When its dispute with Core escalated, the only exit its maintainer had left was a proof-of-work hard fork off Bitcoin, and Knots now runs under a tenth of reachable Bitcoin nodes.
 
-This piece is the map. The execution plan, with sequence, cost, and timeline, is in *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+This piece is the map. The execution plan, with sequence, cost, and timeline, is in *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 
@@ -105,7 +105,7 @@ Ocean showed that miners want template control and non-custodial payouts. Its fo
 
 **GridPool removes the operator.** [GridPool](https://gridpool.net) is a reward-sharing protocol for miners who build their own templates. It runs no sharechain and no pool wallet. Miners submit high-difficulty proofs, each block found by a participant pays out from its coinbase across the current set of top proofs, and the finder takes the first slot. DATUM is the preferred connection, with each miner running DATUM against its own GridPool node. Because payouts come from the coinbase, there is no reserve to fund and no custodian to pressure. GridPool is in public beta with a mainnet soft launch and does not yet publish network hashrate, so its design is ahead of its record.
 
-GridPool's reward sharing, DATUM template control, and an independent node as the template source together multiply both template builders and implementations in a single stack. The order, cost, and timeline for putting that stack in front of the 2028 halving are in *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+GridPool's reward sharing, DATUM template control, and an independent node as the template source together multiply both template builders and implementations in a single stack. The order, cost, and timeline for putting that stack in front of the 2028 halving are in *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 
@@ -180,7 +180,7 @@ The physical commons that robotics and autonomous production will need to manage
 
 ### On secsov.com
 
-- *[Making Core Irrelevant](/articles/making-core-irrelevant)*: the execution plan, sequence, cost, and timeline through the 2028 halving
+- *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*: the execution plan, sequence, cost, and timeline through the 2028 halving
 - *[Who Controls Bitcoin](/articles/bitcoin-governance)*: merge concentration, funding map, and personnel history
 - *[Bitcoin Has Governance, and It Is an Informal Oligarchy](/articles/bitcoin-has-governance)*: who holds merge keys and what the deployment layer can refuse
 - *[The Social Layer Is the Attack Surface](/articles/bitcoin-social-capture)*: why concentration needs no coordinated intent

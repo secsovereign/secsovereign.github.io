@@ -982,7 +982,7 @@ Implementation diversity is the structural fix, not a personnel change at Core. 
 - *[The Adversarial Default](/articles/the-adversarial-default)*: defense of toxic maximalism as immune system under capturable architecture
 - *[What Bitcoin's Stalled Proposals Tell You](/articles/what-bitcoins-stalled-proposals-tell-you)*: research-complete improvements that never shipped
 - *[Why Bitcoin Needs a Specification](/articles/why-bitcoin-needs-a-specification)*: human-readable spec as governance infrastructure
-- *[Making Core Irrelevant](/articles/making-core-irrelevant)*: sequencing, economic-majority vs miner signaling, floor/mid/ceiling through 2028
+- *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*: sequencing, economic-majority vs miner signaling, floor/mid/ceiling through 2028
 - *[Bitcoin Decentralization: The Dependency Graph](/articles/bitcoin-decentralization-dependency-graph)*: how the concentrations depend on each other, and the order that makes each next fix cheaper
 - *[The Coordination Gap](/articles/bitcoins-hidden-crisis)*: social coordination vs technical consensus
 
@@ -1855,7 +1855,7 @@ Bitcoin Core’s monopoly is not a law of nature but a historical accident, sust
 
 Stay on Bitcoin. Make the implementation layer cheaper to leave.
 
-For why the adversarial culture that followed that trauma is still doing work, see *[The Adversarial Default](/articles/the-adversarial-default)*. For what has to happen next, in what order, see *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+For why the adversarial culture that followed that trauma is still doing work, see *[The Adversarial Default](/articles/the-adversarial-default)*. For the sequence, see *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 
@@ -3306,7 +3306,7 @@ That is what implementation diversity actually requires. **Not a better single i
 - [Orange Paper / Bitcoin Commons consensus spec](https://thebitcoincommons.org/spec.html)
 - [Bitcoin Core repository](https://github.com/bitcoin/bitcoin)
 
-*Related: [Who Controls Bitcoin](/articles/bitcoin-governance), [The Vertical Layer Problem](/articles/the-vertical-layer-problem), [Making Core Irrelevant](/articles/making-core-irrelevant), [The Achievable Floor](/articles/the-achievable-floor), [Bitcoin Governance: Argument Map](/articles/bitcoin-governance-argument-map), [Permanent Data Channel Closure](/bips/permanent-data-channel-closure).*
+*Related: [Who Controls Bitcoin](/articles/bitcoin-governance), [The Vertical Layer Problem](/articles/the-vertical-layer-problem), [What Has to Happen, and in What Order](/articles/making-core-irrelevant), [The Achievable Floor](/articles/the-achievable-floor), [Bitcoin Governance: Argument Map](/articles/bitcoin-governance-argument-map), [Permanent Data Channel Closure](/bips/permanent-data-channel-closure).*
 
 ---
 
@@ -3350,7 +3350,7 @@ Gavin had already named the 1 MB block limit as a consensus change he knew would
 
 Taproot did ship. It is the usual reply to the claim that this ecosystem cannot activate anything. Taproot was not the lead maintainer disappearing, and it was not a fight on the scale of the blocksize war. Multiple activation methods, Speedy Trial among them, still had to be socially coordinated under a much larger market cap. That it activated says a smaller disagreement can still clear. It does not say informal merge authority can design a succession process after the people in charge are gone.
 
-The later fight was already on the chain. Ordinals used Taproot's unused envelope plus SegWit's witness discount as a file store. Ready proposals to close dedicated non-money channels stalled. Bitcoin Core v30 removed the default relay limit on `OP_RETURN`. Operators switched to Knots in volume for different policy defaults, and they were still running Core's lineage. Demand showed up. A second independently specified client did not. That record is *[The Adversarial Default](/articles/the-adversarial-default)* and *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+The later fight was already on the chain. Ordinals used Taproot's unused envelope plus SegWit's witness discount as a file store. Ready proposals to close dedicated non-money channels stalled. Bitcoin Core v30 removed the default relay limit on `OP_RETURN`. Operators switched to Knots in volume for different policy defaults, and they were still running Core's lineage. Demand showed up. A second independently specified client did not. That record is *[The Adversarial Default](/articles/the-adversarial-default)* and *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 Each of those rounds raised the cost of the next one while the coordination process stayed informal.
 
@@ -3374,7 +3374,7 @@ Full-chain differential replay against Bitcoin Core is the scale test. `blvm-ben
 
 Cheap exit on the same chain is what makes informal merge authority fail as a trap. A client that can be checked against a spec can be forked without reverse-engineering Core. A governance ruleset that can be exported without splitting the ledger is a different operation from Bitcoin Cash. None of that is a claim that the money already runs on those tools.
 
-The diagnosis of the monopoly and the no-spec moat is *[Who Controls Bitcoin](/articles/bitcoin-governance)*. What has to happen, in what order, is *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+The diagnosis of the monopoly and the no-spec moat is *[Who Controls Bitcoin](/articles/bitcoin-governance)*. The sequence is *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 
@@ -3841,9 +3841,7 @@ None of the conditions that made the hard culture appropriate have gone away. Th
 
 <!-- source: https://secsov.com/articles/making-core-irrelevant -->
 
-# Making Core Irrelevant
-
-## What has to happen, and in what order
+# What Has to Happen, and in What Order
 
 ## Contents
 
@@ -4147,7 +4145,7 @@ A node can refuse a release. Other clients exist. btcd keeps diverging. libbitco
 
 You can pin an old Core version for a while, and you cannot pin it forever. Unmaintained node software rots. Bugs pile up, the network moves, and eventually you take the next download or you fall behind. The people who write the default still govern, because refusal only delays the next download.
 
-After the OP_RETURN relay change merged, Bitcoin Knots went from about 4.7% of reachable nodes at the end of April 2025 to a peak of 25.45% on September 14, 2025, and stayed above 19% through that stretch, according to [Coin Dance](https://coin.dance/). That was a policy protest on the same codebase, still one client. It did not give anyone a place to stay. Luke's Knots later left Bitcoin on a BLAKE2b proof-of-work hard fork. *[Making Core Irrelevant](/articles/making-core-irrelevant)* treats the reachable-node split as demand for a policy alternative, not as a break in the implementation monoculture.
+After the OP_RETURN relay change merged, Bitcoin Knots went from about 4.7% of reachable nodes at the end of April 2025 to a peak of 25.45% on September 14, 2025, and stayed above 19% through that stretch, according to [Coin Dance](https://coin.dance/). That was a policy protest on the same codebase, still one client. It did not give anyone a place to stay. Luke's Knots later left Bitcoin on a BLAKE2b proof-of-work hard fork. *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)* treats the reachable-node split as demand for a policy alternative, not as a break in the implementation monoculture.
 
 Running different defaults is cheap compared to risking a chain split. Miners can refuse an upgrade, so a consensus change can be blocked. That veto is rarely used. The cost of refusing a default falls on the operator. The benefit of setting it accrues to whoever sets it. Nobody has to capture consensus enforcement to govern this way.
 
@@ -4223,7 +4221,7 @@ A written specification gives contributors something to be right about that is n
 
 With a specification, fights become what the document says. Formal verification and machine-checkable proofs shrink the room to argue about what the specification means.
 
-It is also what makes exit cheap enough to be credible. A formally specified implementation can be forked against the specification without reverse-engineering Core. A governance ruleset can be exported as a signed package and replaced without splitting the ledger, which is what makes a fork usable. Cheap exit keeps people honest in ways internal process cannot. The sequencing of that exit is *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+It is also what makes exit cheap enough to be credible. A formally specified implementation can be forked against the specification without reverse-engineering Core. A governance ruleset can be exported as a signed package and replaced without splitting the ledger, which is what makes a fork usable. Cheap exit keeps people honest in ways internal process cannot. The sequencing of that exit is *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 The governance system described is [Bitcoin Commons](https://thebitcoincommons.org), the specification is the [Orange Paper](/articles/why-bitcoin-needs-a-specification), and the implementation is [BLVM](https://docs.thebitcoincommons.org).
 
@@ -5517,7 +5515,7 @@ Bitcoin's product is agreement. The only layer everyone has to share is consensu
 
 The graph has an entry point. Bitcoin has no formal consensus specification adopted by the network, so the behavior of one codebase defines the rules, and every other concentration on the rule-making side inherits that fact. Block production is a second front, where miners can move on economics today. Fixing the entry point first makes each later fix cheaper. Fixes applied downstream while the entry point stands tend to fade. Knots, a Core-derived client, peaked near a quarter of reachable nodes in September 2025. When its dispute with Core escalated, the only exit its maintainer had left was a proof-of-work hard fork off Bitcoin, and Knots now runs under a tenth of reachable Bitcoin nodes.
 
-This piece is the map. The execution plan, with sequence, cost, and timeline, is in *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+This piece is the map. The execution plan, with sequence, cost, and timeline, is in *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 
@@ -5594,7 +5592,7 @@ Ocean showed that miners want template control and non-custodial payouts. Its fo
 
 **GridPool removes the operator.** [GridPool](https://gridpool.net) is a reward-sharing protocol for miners who build their own templates. It runs no sharechain and no pool wallet. Miners submit high-difficulty proofs, each block found by a participant pays out from its coinbase across the current set of top proofs, and the finder takes the first slot. DATUM is the preferred connection, with each miner running DATUM against its own GridPool node. Because payouts come from the coinbase, there is no reserve to fund and no custodian to pressure. GridPool is in public beta with a mainnet soft launch and does not yet publish network hashrate, so its design is ahead of its record.
 
-GridPool's reward sharing, DATUM template control, and an independent node as the template source together multiply both template builders and implementations in a single stack. The order, cost, and timeline for putting that stack in front of the 2028 halving are in *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+GridPool's reward sharing, DATUM template control, and an independent node as the template source together multiply both template builders and implementations in a single stack. The order, cost, and timeline for putting that stack in front of the 2028 halving are in *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 
@@ -5669,7 +5667,7 @@ The physical commons that robotics and autonomous production will need to manage
 
 ### On secsov.com
 
-- *[Making Core Irrelevant](/articles/making-core-irrelevant)*: the execution plan, sequence, cost, and timeline through the 2028 halving
+- *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*: the execution plan, sequence, cost, and timeline through the 2028 halving
 - *[Who Controls Bitcoin](/articles/bitcoin-governance)*: merge concentration, funding map, and personnel history
 - *[Bitcoin Has Governance, and It Is an Informal Oligarchy](/articles/bitcoin-has-governance)*: who holds merge keys and what the deployment layer can refuse
 - *[The Social Layer Is the Attack Surface](/articles/bitcoin-social-capture)*: why concentration needs no coordinated intent

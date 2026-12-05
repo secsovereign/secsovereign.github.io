@@ -365,7 +365,7 @@ Implementation diversity is the structural fix, not a personnel change at Core. 
 - *[The Adversarial Default](/articles/the-adversarial-default)*: defense of toxic maximalism as immune system under capturable architecture
 - *[What Bitcoin's Stalled Proposals Tell You](/articles/what-bitcoins-stalled-proposals-tell-you)*: research-complete improvements that never shipped
 - *[Why Bitcoin Needs a Specification](/articles/why-bitcoin-needs-a-specification)*: human-readable spec as governance infrastructure
-- *[Making Core Irrelevant](/articles/making-core-irrelevant)*: sequencing, economic-majority vs miner signaling, floor/mid/ceiling through 2028
+- *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*: sequencing, economic-majority vs miner signaling, floor/mid/ceiling through 2028
 - *[Bitcoin Decentralization: The Dependency Graph](/articles/bitcoin-decentralization-dependency-graph)*: how the concentrations depend on each other, and the order that makes each next fix cheaper
 - *[The Coordination Gap](/articles/bitcoins-hidden-crisis)*: social coordination vs technical consensus
 

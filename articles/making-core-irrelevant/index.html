@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Making Core Irrelevant | SecureSovereign</title>
-    <meta name="description" content="What has to happen, and in what order: why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+    <title>What Has to Happen, and in What Order | SecureSovereign</title>
+    <meta name="description" content="Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://secsov.com/articles/making-core-irrelevant">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Making Core Irrelevant">
-    <meta property="og:description" content="What has to happen, and in what order: why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+    <meta property="og:title" content="What Has to Happen, and in What Order">
+    <meta property="og:description" content="Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
     <meta property="og:url" content="https://secsov.com/articles/making-core-irrelevant">
     <meta property="og:site_name" content="SecureSovereign">
     <meta property="og:locale" content="en_US">
     <meta property="article:published_time" content="2026-08-22">
-    <meta property="article:modified_time" content="2026-11-28">
+    <meta property="article:modified_time" content="2026-11-29">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Making Core Irrelevant">
-    <meta name="twitter:description" content="What has to happen, and in what order: why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Making Core Irrelevant","description":"What has to happen, and in what order: why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.","url":"https://secsov.com/articles/making-core-irrelevant","mainEntityOfPage":{"@type":"WebPage","@id":"https://secsov.com/articles/making-core-irrelevant"},"author":{"@type":"Person","name":"Josh","alternateName":"Secure Sovereign","url":"https://secsov.com/"},"publisher":{"@type":"Organization","name":"SecureSovereign","url":"https://secsov.com/"},"isPartOf":{"@type":"WebSite","name":"SecureSovereign","url":"https://secsov.com/"},"datePublished":"2026-08-22","dateModified":"2026-11-28"}</script>
+    <meta name="twitter:title" content="What Has to Happen, and in What Order">
+    <meta name="twitter:description" content="Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Has to Happen, and in What Order","description":"Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.","url":"https://secsov.com/articles/making-core-irrelevant","mainEntityOfPage":{"@type":"WebPage","@id":"https://secsov.com/articles/making-core-irrelevant"},"author":{"@type":"Person","name":"Josh","alternateName":"Secure Sovereign","url":"https://secsov.com/"},"publisher":{"@type":"Organization","name":"SecureSovereign","url":"https://secsov.com/"},"isPartOf":{"@type":"WebSite","name":"SecureSovereign","url":"https://secsov.com/"},"datePublished":"2026-08-22","dateModified":"2026-11-29"}</script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="/article.css" rel="stylesheet">
@@ -31,8 +31,8 @@
     <nav class="site-nav">
         <a href="/">← Home</a>
         <span class="sep">/</span>
-        <span style="color: var(--text-muted); font-family: 'Courier New', monospace; font-size: 0.9rem;">Making Core Irrelevant</span>
-        <div class="share-widget nav-share" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="Making Core Irrelevant" data-share-text="Making Core Irrelevant: What has to happen, and in what order: why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+        <span style="color: var(--text-muted); font-family: 'Courier New', monospace; font-size: 0.9rem;">What Has to Happen, and in What Order</span>
+        <div class="share-widget nav-share" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="What Has to Happen, and in What Order" data-share-text="What Has to Happen, and in What Order: Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
         <button type="button" class="share-trigger" aria-expanded="false" aria-haspopup="true" aria-label="Share">
             <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share
         </button>
@@ -42,7 +42,7 @@
     <div class="article-wrap">
         <header class="article-meta">
         <div class="article-meta-row">
-            <p class="article-dates"><time datetime="2026-08-22">Published August 22, 2026</time><span class="article-meta-sep" aria-hidden="true">·</span><time datetime="2026-11-28">Updated November 28, 2026</time></p>
+            <p class="article-dates"><time datetime="2026-08-22">Published August 22, 2026</time><span class="article-meta-sep" aria-hidden="true">·</span><time datetime="2026-11-29">Updated November 29, 2026</time></p>
             <p class="article-downloads">
         <a class="article-file-link" href="index.pdf" download="making-core-irrelevant.pdf">PDF</a>
         <a class="article-file-link" href="index.md" download="making-core-irrelevant.md">Markdown</a>
@@ -50,8 +50,7 @@
         </div>
         
     </header>
-        <article class="article-body"><h1>Making Core Irrelevant</h1>
-<h2 id="what-has-to-happen-and-in-what-order">What has to happen, and in what order</h2>
+        <article class="article-body"><h1>What Has to Happen, and in What Order</h1>
 <h2 id="contents">Contents</h2>
 <ul>
 <li><a href="#i-the-problem-statement">I. The Problem Statement</a></li>
@@ -203,7 +202,7 @@
 </ul>
 </article>
         
-        <div class="article-share-bar" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="Making Core Irrelevant" data-share-text="Making Core Irrelevant: What has to happen, and in what order: why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+        <div class="article-share-bar" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="What Has to Happen, and in What Order" data-share-text="What Has to Happen, and in What Order: Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
         <span class="share-label">Share</span>
         <div class="article-share-icons"></div>
     </div>

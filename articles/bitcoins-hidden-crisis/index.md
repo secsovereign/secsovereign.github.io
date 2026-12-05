@@ -36,7 +36,7 @@ Gavin had already named the 1 MB block limit as a consensus change he knew would
 
 Taproot did ship. It is the usual reply to the claim that this ecosystem cannot activate anything. Taproot was not the lead maintainer disappearing, and it was not a fight on the scale of the blocksize war. Multiple activation methods, Speedy Trial among them, still had to be socially coordinated under a much larger market cap. That it activated says a smaller disagreement can still clear. It does not say informal merge authority can design a succession process after the people in charge are gone.
 
-The later fight was already on the chain. Ordinals used Taproot's unused envelope plus SegWit's witness discount as a file store. Ready proposals to close dedicated non-money channels stalled. Bitcoin Core v30 removed the default relay limit on `OP_RETURN`. Operators switched to Knots in volume for different policy defaults, and they were still running Core's lineage. Demand showed up. A second independently specified client did not. That record is *[The Adversarial Default](/articles/the-adversarial-default)* and *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+The later fight was already on the chain. Ordinals used Taproot's unused envelope plus SegWit's witness discount as a file store. Ready proposals to close dedicated non-money channels stalled. Bitcoin Core v30 removed the default relay limit on `OP_RETURN`. Operators switched to Knots in volume for different policy defaults, and they were still running Core's lineage. Demand showed up. A second independently specified client did not. That record is *[The Adversarial Default](/articles/the-adversarial-default)* and *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 Each of those rounds raised the cost of the next one while the coordination process stayed informal.
 
@@ -60,7 +60,7 @@ Full-chain differential replay against Bitcoin Core is the scale test. `blvm-ben
 
 Cheap exit on the same chain is what makes informal merge authority fail as a trap. A client that can be checked against a spec can be forked without reverse-engineering Core. A governance ruleset that can be exported without splitting the ledger is a different operation from Bitcoin Cash. None of that is a claim that the money already runs on those tools.
 
-The diagnosis of the monopoly and the no-spec moat is *[Who Controls Bitcoin](/articles/bitcoin-governance)*. What has to happen, in what order, is *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+The diagnosis of the monopoly and the no-spec moat is *[Who Controls Bitcoin](/articles/bitcoin-governance)*. The sequence is *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 

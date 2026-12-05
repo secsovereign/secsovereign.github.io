@@ -140,7 +140,7 @@ Bitcoin Core’s monopoly is not a law of nature but a historical accident, sust
 
 Stay on Bitcoin. Make the implementation layer cheaper to leave.
 
-For why the adversarial culture that followed that trauma is still doing work, see *[The Adversarial Default](/articles/the-adversarial-default)*. For what has to happen next, in what order, see *[Making Core Irrelevant](/articles/making-core-irrelevant)*.
+For why the adversarial culture that followed that trauma is still doing work, see *[The Adversarial Default](/articles/the-adversarial-default)*. For the sequence, see *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*.
 
 ---
 

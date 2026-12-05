@@ -59,11 +59,27 @@
         /* Header Styles */
         header {
             border-bottom: 2px solid var(--border);
-            padding-bottom: 20px;
+            padding: 32px 20px 24px;
             margin-bottom: 30px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            background:
+                linear-gradient(180deg, rgba(18, 18, 18, 0.28) 0%, rgba(18, 18, 18, 0.42) 48%, rgba(18, 18, 18, 0.86) 100%),
+                url("/heading.jpg") center 38% / cover no-repeat;
+        }
+
+        header h1,
+        header h2,
+        header .social-links > a,
+        header .share-trigger-icon {
+            text-shadow:
+                0 0 2px rgba(0, 0, 0, 1),
+                0 1px 2px rgba(0, 0, 0, 0.95),
+                0 4px 14px rgba(0, 0, 0, 0.9),
+                0 0 22px rgba(0, 0, 0, 0.75);
         }
 
         .profile-section {
@@ -88,9 +104,8 @@
             border-radius: 50%;
             border: 3px solid var(--primary);
             background-color: var(--light-gray);
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: cover;
+            object-fit: cover;
+            display: block;
         }
 
         h1 {
@@ -549,6 +564,12 @@
                 padding: 14px;
             }
 
+            header {
+                min-height: 0;
+                padding: 22px 12px 18px;
+                background-position: center 32%;
+            }
+
             .profile-section {
                 flex-direction: column;
                 text-align: center;
@@ -606,7 +627,7 @@
     <div class="container">
         <header>
             <div class="profile-section">
-                <div class="profile-image" style="background-image: url('/profile.jpg');"></div>
+                <img class="profile-image" src="/profile.gif" alt="">
                 <div style="text-align: center;">
                     <h1>Josh</h1>
                     <h2 style="margin-top: 5px; margin-bottom: 15px; font-size: 1.3rem; color: var(--accent);">"Secure Sovereign"</h2>
@@ -640,7 +661,7 @@
 
         <section>
             <h2>// About</h2>
-            <p>Bitcoin holder since 2010. Founder of <a href="https://thebitcoincommons.org" target="_blank" rel="noopener noreferrer">The Bitcoin Commons</a>, a <a href="https://thebitcoincommons.org/spec.html" target="_blank" rel="noopener noreferrer">formal specification of Bitcoin consensus</a> and a forkable governance model. Author of <a href="https://github.com/secsovereign/bitcoin-governance-research" target="_blank" rel="noopener noreferrer">quantitative Bitcoin governance research</a> and <a href="/articles/bitcoin-demographics-breakdown">demographic analysis</a>. Based at <a href="https://strategy.com/hub" target="_blank" rel="noopener noreferrer">Strategy₿ Hub</a> in Tysons Corner, Virginia.</p>
+            <p>Bitcoin holder since 2010. Founder of <a href="https://thebitcoincommons.org" target="_blank" rel="noopener noreferrer">The Bitcoin Commons</a>, a <a href="https://thebitcoincommons.org/spec.html" target="_blank" rel="noopener noreferrer">formal specification of Bitcoin consensus</a> and a forkable governance model, and of <a href="https://docs.thebitcoincommons.org" target="_blank" rel="noopener noreferrer">BLVM</a>, a Rust full node. Author of <a href="https://github.com/secsovereign/bitcoin-governance-research" target="_blank" rel="noopener noreferrer">quantitative Bitcoin governance research</a>, <a href="/articles/the-rules-are-7-percent">quantitative source code analysis</a>, and <a href="/articles/bitcoin-demographics-breakdown">demographic analysis</a>, and of the <a href="https://thebitcoincommons.org/ecosystem.html" target="_blank" rel="noopener noreferrer">alternative implementation ecosystem map</a> and the <a href="/map">Bitcoin relationship map</a>. Based at <a href="https://strategy.com/hub" target="_blank" rel="noopener noreferrer">Strategy₿ Hub</a> in Tysons Corner, Virginia.</p>
         </section>
 
         <section>
@@ -648,6 +669,7 @@
             <ul class="expertise-list">
                 <li>Bitcoin Consensus Engineering</li>
                 <li>Formal Consensus Specification and Verification</li>
+                <li>Blockspace Policy and Full-Node Cost</li>
                 <li>Bitcoin Governance Research</li>
                 <li>Bitcoin Security & Self-Custody</li>
             </ul>
@@ -671,8 +693,8 @@
             <!-- featured-list:start -->
             <ul class="featured-list">
                 <li class="featured-item"><div class="featured-head"><span class="featured-mark" aria-hidden="true">&gt;</span><a href="/articles/bitcoin-decentralization-dependency-graph" class="writing-link">Bitcoin Decentralization: The Dependency Graph</a><time class="writing-date" datetime="2026-11-28">Nov 28, 2026</time></div><p class="featured-desc">How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.</p></li>
-                <li class="featured-item"><div class="featured-head"><span class="featured-mark" aria-hidden="true">&gt;</span><a href="/articles/bitcoin-governance" class="writing-link">Who Controls Bitcoin</a><time class="writing-date" datetime="2026-04-03">Apr 3, 2026</time></div><p class="featured-desc">A reference document for analytical reasoning about Bitcoin governance</p></li>
-                <li class="featured-item"><div class="featured-head"><span class="featured-mark" aria-hidden="true">&gt;</span><a href="/articles/bitcoin-governance-argument-map" class="writing-link">Bitcoin Governance: Argument Map</a><time class="writing-date" datetime="2026-04-03">Apr 3, 2026</time></div><p class="featured-desc">Numbered arguments for debate and analysis. Narrative evidence, funding maps, and primary sources are in Who Controls Bitcoin; structural logic in The Social...</p></li>
+                <li class="featured-item"><div class="featured-head"><span class="featured-mark" aria-hidden="true">&gt;</span><a href="/articles/making-core-irrelevant" class="writing-link">What Has to Happen, and in What Order</a><time class="writing-date" datetime="2026-08-22">Aug 22, 2026</time></div><p class="featured-desc">Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.</p></li>
+                <li class="featured-item"><div class="featured-head"><span class="featured-mark" aria-hidden="true">&gt;</span><a href="/articles/the-rules-are-7-percent" class="writing-link">The Rules Are 7% of the Program</a><time class="writing-date" datetime="2026-10-30">Oct 30, 2026</time></div><p class="featured-desc">A line count of Bitcoin Core 32.1. The consensus rules are 10,122 code lines, 7% of the implementation. Wallet commits rarely also touch validation. The release exposes 171 RPC methods, 36 P2P message types, and 5 deployment slots.</p></li>
             </ul>
             <!-- featured-list:end -->
         </section>
@@ -717,13 +739,6 @@
                     </div>
                 </div>
                 <div class="custom-card card-half">
-                    <div class="card-icon"><img src="/affiliations/commons-pool.png" alt=""></div>
-                    <div class="card-content">
-                        <p class="card-title"><a href="https://commonspool.org">Commons Pool</a></p>
-                        <p class="card-subtitle">Bitcoin Mining Pool</p>
-                    </div>
-                </div>
-                <div class="custom-card card-half">
                     <div class="card-icon"><img src="/affiliations/bitvault.png" alt=""></div>
                     <div class="card-content">
                         <p class="card-title"><a href="https://bitvault.sv">BitVault</a></p>
@@ -751,13 +766,6 @@
                         <p class="card-subtitle">Bitcoin Services</p>
                     </div>
                 </div>
-                <div class="custom-card card-half">
-                    <div class="card-icon"><img src="/affiliations/bitdevs-dmv.png" alt=""></div>
-                    <div class="card-content">
-                        <p class="card-title"><a href="https://bitdevsdmv.com">BitDevs DMV</a></p>
-                        <p class="card-subtitle">Socratic Seminars</p>
-                    </div>
-                </div>
                 <div class="custom-card card-full">
                     <div class="card-icon red-bg"><i class="fab fa-bitcoin"></i></div>
                     <div class="card-content">
@@ -776,9 +784,9 @@
                     <p class="catalog-kicker">Writing</p>
                     <div class="catalog-body">
                         <ul class="catalog-item-list">
+                        <li><span class="catalog-mark" aria-hidden="true">&gt;</span><a href="/articles/bitcoin-has-governance" class="writing-link">Bitcoin Has Governance, and It Is an Informal Oligarchy</a></li>
                         <li><span class="catalog-mark" aria-hidden="true">&gt;</span><a href="/articles/who-governs-bitcoins-code" class="writing-link">Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask</a></li>
                         <li><span class="catalog-mark" aria-hidden="true">&gt;</span><a href="/articles/the-vertical-layer-problem" class="writing-link">The Vertical Layer Problem</a></li>
-                        <li><span class="catalog-mark" aria-hidden="true">&gt;</span><a href="/articles/making-core-irrelevant" class="writing-link">Making Core Irrelevant</a></li>
                     </ul>
                         <a class="catalog-more" href="/articles">All writing</a>
                     </div>

@@ -1,6 +1,4 @@
-# Making Core Irrelevant
-
-## What has to happen, and in what order
+# What Has to Happen, and in What Order
 
 ## Contents
 
