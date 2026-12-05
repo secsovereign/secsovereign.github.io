@@ -37,11 +37,27 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 ## Start here
 
 - [Homepage](https://secsov.com/): Author bio, expertise, project disclosures, links to writing, proposals, and the relationship map.
-- [Bitcoin Relationship Map](https://secsov.com/map): Sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality. The interactive graph is the page. A static image is at /map/card.png.
+- [Bitcoin Relationship Map](https://secsov.com/map): Sourced map of the people, companies, funds, miners, and projects around Bitcoin. The page HTML states the findings and four direct answers. A card link is `https://secsov.com/map?n={id}`. Image: /map/card.png.
 - [Article index](https://secsov.com/articles): Curated list of all long-form articles with one-line summaries.
 - [Proposal index](https://secsov.com/proposals): Protocol pre-proposals and work offered to a named funder.
 - [BIP filter](https://secsov.com/bips): BIP-only filter of /proposals. Not numbered or submitted to the BIP process.
 - [Full text (articles + BIP pre-proposals)](https://secsov.com/llms-full.txt): Concatenated Markdown of every article and BIP pre-proposal for single-fetch ingestion.
+
+## Bitcoin Relationship Map
+
+Page: [https://secsov.com/map](https://secsov.com/map). Compiled December 1, 2026 by Josh for Secure Sovereign. BTCDecoded Intelligence was the research index. Every line cites a page or a filing. A citation records what that page says. It is not a finding of misconduct, and it is not legal, financial, or investment advice. The graph is drawn in the browser. These findings are also in the page HTML:
+
+1. Spiral is his Block subsidiary and press says it sponsors a sitting maintainer. The author's article puts StartSmall near 90% of OpenSats' 2024 funding. StartSmall gave Brink $5M in 2023 and $1M in 2025. He led the seed round for OCEAN.
+2. Brink's 2025 report lists eight full-time grantees. Michael Ford, one of the eight, is the top merger since 2022 and Brink says he merged 56% of 2025 pull requests. Hennadii Stepanov is also a grantee and a maintainer.
+3. Mike Schmidt runs Brink and coordinates the Bitcoin Security Consortium. Its nine founders include BlackRock, Coinbase, Fidelity Digital Assets, Strategy, Block and Blockstream, with $15M pledged over three years.
+4. Coinbase appears in four roles. It custodies over 80% of US spot ETF assets, DCG invested in it, it gave Brink $3.6M, and it is a Consortium founder.
+5. DCG owns Foundry, about 31% of hashrate in June 2026, and owns Grayscale, which sponsors GBTC through Grayscale Investments Sponsors, LLC.
+6. Employer data from commit email is thin. Most modern Core authors use personal addresses, and only chaincode.com and uab.cat show up. Funding edges rest on grantee lists, Form 990s and press.
+7. Plan B is a Lugano foundation chaired by Mayor Michele Foletti. It carries out the City of Lugano and Tether initiative. Their March 3, 2026 memorandum runs through 2030 and states an indicative contribution of CHF 5 million, which the text says is non-binding. A forum under the same name is set for San Salvador, and the ticket page names ALTKEY ESA as the organizer. Stacy Herbert directs El Salvador's National Bitcoin Office, and Diario El Salvador calls Max Keiser a bitcoin adviser to the Presidency. Tether announced a headquarters move there on January 13, 2025, and Tether International's February 20, 2026 document registers that company in San Salvador.
+8. Strategy Inc is the legal name of MicroStrategy since August 11, 2025. Phong Le is president and CEO, and Michael Saylor has been executive chairman since August 2022. The Bitcoin Security Consortium's nine founders are Anchorage, ARK, BlackRock, Block, Blockstream, Coinbase, Fidelity Digital Assets, Galaxy and Strategy. El Salvador's digital-asset regulator is the CNAD, created in January 2023. Bitcoin Beach in El Zonte is the local project that predates the 2021 law.
+9. The Digital Chamber, formerly the Chamber of Digital Commerce, named founder Perianne Boring chair of the board in April 2025 and Cody Carbone chief executive. Its team page puts Anchorage's Rachel Anderika and Binance's Richard Teng on the advisory board, and a Fidelity Digital Assets staffer as a tax task force co-chair.
+
+A card link is `https://secsov.com/map?n={id}`. Example: [ARK 21Shares (ARKB)](https://secsov.com/map?n=arkb). The canonical page is `https://secsov.com/map`.
 
 ## Bitcoin governance
 
