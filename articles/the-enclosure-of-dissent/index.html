@@ -107,7 +107,7 @@
 </tr>
 </tbody></table>
 <h2 id="the-merge-gate">The merge gate</h2>
-<p>The <a href="https://github.com/secsovereign/bitcoin-governance-research">governance research</a> measures who merges Bitcoin Core pull requests. The Gini coefficient on merge authority is about 0.85. Of the people who contribute, 90.7% leave within a year. Of 301 contributors who qualified for the activity measure, 72 remain active. The lead maintainer seat has been empty since February 2023.</p>
+<p>The <a href="https://github.com/secsovereign/bitcoin-governance-research">governance research</a> measures who merges Bitcoin Core pull requests. The Gini coefficient on merge authority is about 0.85. A Gini coefficient measures how uneven a share is, from 0 (everyone merged the same amount) to 1 (one person merged everything). At 0.85, a few people do almost all of the merges. Of the people who contribute, 90.7% leave within a year. Of 301 contributors who qualified for the activity measure, 72 remain active. The lead maintainer seat has been empty since February 2023.</p>
 <p>Maintainers also merge their own work. Of the pull requests written by a maintainer and then merged, 25.5% were merged by the author. Of those self-merges, 45.1% had no GitHub review.</p>
 <p>The rate at which a first-time contributor's change is merged has fallen. Historically it was about 29%. Since 2022 it has been about 16%. Outsiders who already have five or more prior merges are merged at 67 to 71% in both periods. The door narrowed for people arriving, not for people already inside.</p>
 <p>Public discussion before a pull request opened was more than half of the record from 2015 through 2021. Since 2022 it is 0.2%. The argument now starts inside the repository, after someone with access has already framed it.</p>
@@ -236,45 +236,44 @@
 <p>Three changes would do it.</p>
 <ol>
 <li>A written consensus specification, separate from any one codebase, so a second implementation can claim to be the same rules. That case is made in <a href="/articles/why-bitcoin-needs-a-specification">Why Bitcoin Needs a Specification That Humans Can Read</a>.</li>
-<li>Multiple independent implementations, proven against each other by differential testing, so no single repository is the definition of the coin.</li>
+<li>Multiple independent implementations, proven against each other by differential testing (replaying the same blocks through each program and checking that they agree), so no single repository is the definition of the coin. The <a href="https://thebitcoincommons.org/ecosystem.html">Bitcoin Commons ecosystem map</a> compares those implementations.</li>
 <li>Governance rules with stated thresholds and a path to appeal, so a refusal is a decision someone can read rather than a silence. <a href="/articles/bitcoin-has-governance">Bitcoin Has Governance, and It Is an Informal Oligarchy</a> is the short version of why the current arrangement is not that.</li>
 </ol>
 <p>Related writing on the same gates: <a href="/articles/who-governs-bitcoins-code">Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask</a>, <a href="/articles/the-vertical-layer-problem">The Vertical Layer Problem</a>, <a href="/articles/bitcoin-social-capture">The Social Layer Is the Attack Surface</a>, and <a href="/articles/bitcoin-governance">Who Controls Bitcoin</a>.</p>
 <h2 id="sources">Sources</h2>
 <ul>
-<li><a href="https://github.com/secsovereign/bitcoin-governance-research">Bitcoin Governance Research</a>, on merge concentration, contributor attrition, self-merges, first-time merge rates, and pre-pull-request discussion.</li>
-<li>Satoshi Nakamoto, Bitcoin: A Peer-to-Peer Electronic Cash System.</li>
-<li>Zhao and Seibert, 2006, meta-analysis of the five-factor model and entrepreneurship.</li>
-<li>Judge, Livingston, and Hurst, 2012, on personality and career success.</li>
-<li>Kajonius and Johnson, 2018, and Falk and Hermle, 2018, on sex differences in agreeableness and preferences.</li>
+<li><a href="https://github.com/secsovereign/bitcoin-governance-research">Bitcoin Governance Research</a>, on merge concentration, contributor attrition, self-merges, first-time merge rates, and pre-pull-request discussion. The figures are in the <a href="https://github.com/secsovereign/bitcoin-governance-research/blob/master/findings/GINI_COEFFICIENT_EXPLANATION.md">Gini note</a>, the <a href="https://github.com/secsovereign/bitcoin-governance-research/blob/master/findings/EXECUTIVE_SUMMARY.md">executive summary</a>, the <a href="https://github.com/secsovereign/bitcoin-governance-research/blob/master/findings/GOVERNANCE_FRAMES.md">governance frames</a>, and the <a href="https://github.com/secsovereign/bitcoin-governance-research/blob/master/findings/MAINTAINER_PREMIUM_REPORT.md">maintainer premium report</a>.</li>
+<li>Satoshi Nakamoto, <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a>.</li>
+<li>Zhao and Seibert, 2006, <a href="https://doi.org/10.1037/0021-9010.91.2.259">The Big Five personality dimensions and entrepreneurial status</a>.</li>
+<li>Judge, Livingston, and Hurst, 2012, <a href="https://doi.org/10.1037/a0026021">Do nice guys and gals really finish last?</a>.</li>
+<li>Kajonius and Johnson, 2018, <a href="https://doi.org/10.1016/j.paid.2018.03.026">Sex differences in 30 facets of the five factor model</a>. Falk and Hermle, 2018, <a href="https://doi.org/10.1126/science.aas9899">Relationship of gender differences in preferences to economic development and gender equality</a>. Cerioli and Formozov, 2024, <a href="https://doi.org/10.1515/jbnst-2022-0072">replicate that result</a>.</li>
 <li>SHRM, on the share of chief human-resources officer roles held by women.</li>
 <li>Faife, 2019, on the share of crypto developers who are men.</li>
-<li>iShares Bitcoin Trust, Form 10-K for the fiscal year 2025, on voluntary consensus and informal management of the code.</li>
-<li>Cointelegraph, on Knots passing 21.7% of listening nodes.</li>
-<li>Michels, Weber, Greiner, and Schneider, on oligarchy, routinization, the leadership crisis, and attraction-selection-attrition.</li>
-<li>Hirschman, Olson, and Stigler, on exit and voice, collective action, and regulatory capture.</li>
-<li>Hayek, Mill's <em>On Liberty</em>, Ostrom, and Kuhn.</li>
-<li>Janis, Noelle-Neumann, and Oakley, on groupthink, the spiral of silence, and pathological altruism.</li>
-<li>BIP 3.</li>
-<li>Bryan Bishop, 2023, on mailing-list moderation.</li>
-<li>Bitcoin.org policy, pull request 894.</li>
-<li>Bitcoinist, on the removal of Coinbase from Bitcoin.org.</li>
-<li>Finance Magnates, on r/bitcoin treating Bitcoin XT as an altcoin.</li>
-<li>CryptoSlate, June 2026, on pool hashrate shares.</li>
-<li>b10c, 2025, on custodian-controlled pool reward addresses.</li>
-<li>mainnet.observer.</li>
-<li>TFTC.</li>
-<li>Oneminers, on Stratum V2's share of hashrate.</li>
-<li>MARA Slipstream.</li>
-<li>The Block, on Mempool Accelerator.</li>
+<li>iShares Bitcoin Trust, <a href="https://www.sec.gov/Archives/edgar/data/1980994/000143774926006058/bit20251231_10k.htm">Form 10-K for the fiscal year ended December 31, 2025</a>, on voluntary consensus and informal management of the code.</li>
+<li>Cointelegraph, <a href="https://cointelegraph.com/news/jimmy-song-bitcoin-conservative-node-client">Jimmy Song on a conservative node client</a>, which reports Knots above 21.7% of nodes.</li>
+<li>Michels, <em>Political Parties</em> (1911). Weber, <em>Economy and Society</em> (1922). Greiner, "Evolution and Revolution as Organizations Grow" (1972). Schneider, "The People Make the Place" (1987).</li>
+<li>Hirschman, <em>Exit, Voice, and Loyalty</em> (1970). Olson, <em>The Logic of Collective Action</em> (1965). Stigler, "The Theory of Economic Regulation" (1971).</li>
+<li>Hayek, <a href="https://www.econlib.org/library/Essays/hykKnw.html">The Use of Knowledge in Society</a> (1945). Mill, <a href="https://www.gutenberg.org/ebooks/34901"><em>On Liberty</em></a> (1859). Ostrom, <em>Governing the Commons</em> (1990). Kuhn, <em>The Structure of Scientific Revolutions</em> (1962).</li>
+<li>Janis, <em>Victims of Groupthink</em> (1972). Noelle-Neumann, "The Spiral of Silence" (1974). Oakley and others, <em>Pathological Altruism</em> (2012).</li>
+<li><a href="https://github.com/bitcoin/bips/blob/master/bip-0003.md">BIP 3, Updated BIP Process</a>.</li>
+<li>Bryan Bishop, 2023, <a href="https://gnusha.org/pi/bitcoindev/CABaSBaz9OTSVa1KNk0GOrH3T-kRF_7OPVu0AtpuaFGVB=zhdwQ@mail.gmail.com/">Future of the bitcoin-dev mailing list</a>.</li>
+<li><a href="https://github.com/bitcoin-dot-org/Bitcoin.org/pull/894">Bitcoin.org position on hard forks</a>, pull request 894.</li>
+<li><a href="https://bitcoinist.com/coinbase-tests-bitcoin-xt-removed-bitcoin-org/">Bitcoinist, on Coinbase testing Bitcoin XT and the removal from Bitcoin.org</a>.</li>
+<li><a href="https://www.financemagnates.com/cryptocurrency/news/bitcoin-xt-fork-debate-gets-ugly-reddit-mods-accused-of-censorship/">Finance Magnates, on r/bitcoin treating Bitcoin XT as an altcoin</a>.</li>
+<li><a href="https://cryptoslate.com/bitcoin-mining-pools-in-2026-hashrate-consolidation-is-creating-a-two-tier-market-and-smaller-miners-are-feeling-it/">CryptoSlate, on four pools and more than 70% of hashrate</a>, citing a June 23, 2026 snapshot.</li>
+<li><a href="https://b10c.me/blog/015-bitcoin-mining-centralization/">b10c, Bitcoin mining centralization in 2025</a>.</li>
+<li><a href="https://mainnet.observer/charts/mining-pools-antpool-and-friends/">mainnet.observer, AntPool and friends</a>.</li>
+<li><a href="https://www.tftc.io/bitcoin-mining-pool-centralization">TFTC, on one custodian across pools</a>.</li>
+<li><a href="https://oneminers.com/blogs/news/bitcoin-mining-pool-centralization-stratum-v2-2026">Oneminers, on Stratum V2's share of hashrate</a>.</li>
+<li><a href="https://ir.mara.com/news-events/press-releases/detail/1343/marathon-digital-holdings-launches-slipstream">MARA, Slipstream launch</a>.</li>
+<li><a href="https://www.theblock.co/news/business/2024-07-29-mempool-launches-off-chain-accelerator-bitcoin-transactions-307972">The Block, on Mempool Accelerator</a>.</li>
 <li>The mining-pool latency study.</li>
-<li>Brave New Coin, on the New York Agreement.</li>
-<li>Bitcoin Magazine, on the SegWit2x call-off.</li>
-<li>Scenarica, on Knots through September 2025.</li>
-<li>The maintainer-premium report.</li>
-<li>Ava Chow, on the commit-access list.</li>
-<li>Bitcoin Core pull request 4351 (2014), pull request 35569 (2026), and pull request 25524 (2022).</li>
-<li>Murch's 2026 motion to remove Luke Dashjr as a BIP editor.</li>
+<li><a href="https://bravenewcoin.com/insights/segwit2x-the-new-york-agreement">Brave New Coin, on the New York Agreement</a>.</li>
+<li><a href="https://bitcoinmagazine.com/technical/no2x-hard-fork-suspended-due-lack-consensus">Bitcoin Magazine, on the SegWit2x suspension</a>.</li>
+<li><a href="https://scenarica.substack.com/p/node-fight">Scenarica, on Knots through September 2025</a>.</li>
+<li><a href="https://bitcointalk.org/index.php?topic=1774750.0">Ava Chow, list of people who have had commit access</a>.</li>
+<li>Bitcoin Core <a href="https://github.com/bitcoin/bitcoin/pull/4351">pull request 4351</a> (2014), <a href="https://github.com/bitcoin/bitcoin/pull/35569">pull request 35569</a> (2026), and <a href="https://github.com/bitcoin/bitcoin/pull/25524">pull request 25524</a> (2022).</li>
+<li><a href="https://groups.google.com/g/bitcoindev/c/knbv3MFwlvU">Murch's 2026 motion to remove Luke Dashjr as a BIP editor</a>.</li>
 </ul>
 </article>
         
