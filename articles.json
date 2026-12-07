@@ -153,6 +153,12 @@
       "published": "2026-11-01",
       "unsigned": true,
       "listed": "2026-11-03"
+    },
+    {
+      "slug": "the-enclosure-of-dissent",
+      "title": "The Enclosure of Dissent: How Bitcoin Rebuilt the Gatekeeper",
+      "description": "Bitcoin's rules stay open to dissent only while the people who control them choose to hear it. Four gates have narrowed, and the institutions around them are rewarded for keeping disputes quiet.",
+      "published": "2026-12-06"
     }
   ]
 }
