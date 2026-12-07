@@ -54,6 +54,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 - [What Has to Happen, and in What Order](https://secsov.com/articles/making-core-irrelevant): What has to happen, and in what order: economic-majority vs miner signaling, formal-spec implementation plus successor-pool tracks, floor/mid/ceiling through the 2028 halving, and what failure looks like.
 - [Bitcoin Core: The Biggest Fallacies](https://secsov.com/articles/bitcoin-core-the-biggest-fallacies): Eight rebuttals to Core monopoly defenses: contributor count, adoption, rough consensus, conservatism, reviewer pool. Companion to Argument Map.
 - [What Bitcoin's Stalled Proposals Tell You](https://secsov.com/articles/what-bitcoins-stalled-proposals-tell-you): Dandelion, UTXO commitments, Erlay, wallet/node split, formal verification: stalled in Core vs shipped in Commons; OP_RETURN/Knots policy monoculture; 83-byte cap belongs at consensus (Permanent Data Channel Closure).
+- [The Enclosure of Dissent: How Bitcoin Rebuilt the Gatekeeper](https://secsov.com/articles/the-enclosure-of-dissent): Four gates (venue, merge, template, economic) decide whether a change is heard. Institutional money selects for people who keep disputes quiet, and exit is expensive because there is no written specification apart from Core's code.
 
 ## Implementation diversity and specification
 
@@ -135,6 +136,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 - [Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask (Markdown source)](https://secsov.com/articles/who-governs-bitcoins-code/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Bitcoin Decentralization: The Dependency Graph (Markdown source)](https://secsov.com/articles/bitcoin-decentralization-dependency-graph/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Bitcoin Has Governance, and It Is an Informal Oligarchy (Markdown source)](https://secsov.com/articles/bitcoin-has-governance/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
+- [The Enclosure of Dissent: How Bitcoin Rebuilt the Gatekeeper (Markdown source)](https://secsov.com/articles/the-enclosure-of-dissent/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Static Per-Output Miner Fee (Markdown source)](https://secsov.com/bips/static-per-output-miner-fee/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
 - [Dynamic Escalation of the Per-Output Miner Fee (Markdown source)](https://secsov.com/bips/dynamic-escalation-per-output-fee/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
 - [Permanent Data Channel Closure (Markdown source)](https://secsov.com/bips/permanent-data-channel-closure/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
