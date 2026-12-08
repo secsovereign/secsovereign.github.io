@@ -202,6 +202,18 @@ h1 { font-size: 15px; font-weight: 600; margin: 0; color: var(--primary); white-
 .float button:disabled { opacity: 0.4; cursor: default; }
 .float button:disabled:hover { border-color: var(--border); color: var(--secondary); }
 .float button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); }
+.depth {
+  display: flex;
+  flex: 1 0 100%;
+  justify-content: flex-end;
+  order: -1;
+}
+.depth[hidden] { display: none; }
+.depth button { border-radius: 0; }
+.depth button:first-child { border-radius: 6px 0 0 6px; }
+.depth button:last-child { border-radius: 0 6px 6px 0; }
+.depth button + button { margin-left: -1px; }
+.depth button[data-depth="2"]:not([aria-pressed="true"]) { color: var(--secondary); border-color: var(--primary); }
 .pop {
   position: absolute;
   z-index: 5;

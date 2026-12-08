@@ -38,7 +38,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="/map/graph.css?b=62" rel="stylesheet">
+<link href="/map/graph.css?b=63" rel="stylesheet">
 </head>
 <body>
 <div class="app">
@@ -73,7 +73,11 @@
       <a class="credit" href="https://btcdecoded.org" target="_blank" rel="noopener noreferrer">Powered by <strong>BTCDecoded</strong></a>
       <div class="float">
         <button type="button" id="filterBtn" aria-expanded="false" aria-controls="filterPop">Filters</button>
-        <button type="button" id="isolate" hidden>Neighbors</button>
+        <div class="depth" id="depth" hidden role="group" aria-label="How much of the open name to draw">
+          <button type="button" data-depth="0" title="Only the connected hubs">Hubs</button>
+          <button type="button" data-depth="1" title="The hubs plus the most connected names">Names</button>
+          <button type="button" data-depth="2" title="Every connection of the open name">All links</button>
+        </div>
         <button type="button" id="clearSel" hidden>Clear</button>
         <button type="button" id="zin" aria-label="Zoom in">+</button>
         <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
@@ -138,6 +142,6 @@ document.querySelectorAll("header details.info").forEach((d) => {
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="/map/graph.js?b=209"></script>
+<script src="/map/graph.js?b=210"></script>
 </body>
 </html>
