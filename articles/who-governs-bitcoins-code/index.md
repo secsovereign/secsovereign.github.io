@@ -142,11 +142,11 @@ The standard answer is that operators can refuse an upgrade or switch software. 
 
 The first objection is that the system has worked for seventeen years. The record is real, and it belongs to particular people. The improvement since 2017 came from the habits of one group, and nothing written obliges its successors to keep them. Diligence treats a track record with no control behind it as reliance on management and prices it as key-person risk.
 
-The second is that the network is decentralized. Validation is, since thousands of independent operators each check the chain. Code approval is not. Five key holders control what goes into the software most of those operators install, and the operators upgrade without auditing the diff.
+The second is that the network is decentralized. Validation rejects invalid blocks. It does not stop a hashrate majority from enforcing a stricter rule, which every validating node accepts. Code approval is not. Five key holders control what goes into the software most of those operators install, and the operators upgrade without auditing the diff.
 
 The third is that anyone can review open source. Anyone can, and few do. Review has a Gini coefficient of about 0.93, and ten people produce 39% of it. The right to review is open, and the work is concentrated.
 
-The fourth is that consensus changes need miners and users to agree. That holds for intended changes to the rules, which miners and economic nodes do gate, and it does nothing about bugs. The 2018 inflation flaw, the version 30 wallet bug, and the 31.0 privacy flaw all shipped in ordinary releases with no activation vote, because nobody intended them.
+The fourth is that consensus changes need miners and users to agree. A change that needs new software to validate does need miners and economic nodes. A hashrate majority can still enforce a stricter rule without those nodes adopting it, and the objection does nothing about bugs. The 2018 inflation flaw, the version 30 wallet bug, and the 31.0 privacy flaw all shipped in ordinary releases with no activation vote, because nobody intended them.
 
 The fifth is that regulating developers would be worse than the problem. Nothing here asks a regulator to act. The questions are for allocators and counsel deciding how much exposure to take, and for issuers deciding what to disclose. A project can adopt written controls on its own, as OpenSSL did.
 

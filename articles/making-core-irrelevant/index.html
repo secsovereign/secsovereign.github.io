@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What Has to Happen, and in What Order | SecureSovereign</title>
-    <meta name="description" content="Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+    <meta name="description" content="One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://secsov.com/articles/making-core-irrelevant">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:title" content="What Has to Happen, and in What Order">
-    <meta property="og:description" content="Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+    <meta property="og:description" content="One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.">
     <meta property="og:url" content="https://secsov.com/articles/making-core-irrelevant">
     <meta property="og:site_name" content="SecureSovereign">
     <meta property="og:locale" content="en_US">
     <meta property="article:published_time" content="2026-08-22">
-    <meta property="article:modified_time" content="2026-11-29">
+    <meta property="article:modified_time" content="2026-12-21">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="What Has to Happen, and in What Order">
-    <meta name="twitter:description" content="Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Has to Happen, and in What Order","description":"Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.","url":"https://secsov.com/articles/making-core-irrelevant","mainEntityOfPage":{"@type":"WebPage","@id":"https://secsov.com/articles/making-core-irrelevant"},"author":{"@type":"Person","name":"Josh","alternateName":"Secure Sovereign","url":"https://secsov.com/"},"publisher":{"@type":"Organization","name":"SecureSovereign","url":"https://secsov.com/"},"isPartOf":{"@type":"WebSite","name":"SecureSovereign","url":"https://secsov.com/"},"datePublished":"2026-08-22","dateModified":"2026-11-29"}</script>
+    <meta name="twitter:description" content="One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Has to Happen, and in What Order","description":"One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.","url":"https://secsov.com/articles/making-core-irrelevant","mainEntityOfPage":{"@type":"WebPage","@id":"https://secsov.com/articles/making-core-irrelevant"},"author":{"@type":"Person","name":"Josh","alternateName":"Secure Sovereign","url":"https://secsov.com/"},"publisher":{"@type":"Organization","name":"SecureSovereign","url":"https://secsov.com/"},"isPartOf":{"@type":"WebSite","name":"SecureSovereign","url":"https://secsov.com/"},"datePublished":"2026-08-22","dateModified":"2026-12-21"}</script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="/article.css" rel="stylesheet">
@@ -32,7 +32,7 @@
         <a href="/">← Home</a>
         <span class="sep">/</span>
         <span style="color: var(--text-muted); font-family: 'Courier New', monospace; font-size: 0.9rem;">What Has to Happen, and in What Order</span>
-        <div class="share-widget nav-share" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="What Has to Happen, and in What Order" data-share-text="What Has to Happen, and in What Order: Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+        <div class="share-widget nav-share" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="What Has to Happen, and in What Order" data-share-text="What Has to Happen, and in What Order: One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.">
         <button type="button" class="share-trigger" aria-expanded="false" aria-haspopup="true" aria-label="Share">
             <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share
         </button>
@@ -42,7 +42,7 @@
     <div class="article-wrap">
         <header class="article-meta">
         <div class="article-meta-row">
-            <p class="article-dates"><time datetime="2026-08-22">Published August 22, 2026</time><span class="article-meta-sep" aria-hidden="true">·</span><time datetime="2026-11-29">Updated November 29, 2026</time></p>
+            <p class="article-dates"><time datetime="2026-08-22">Published August 22, 2026</time><span class="article-meta-sep" aria-hidden="true">·</span><time datetime="2026-12-21">Updated December 21, 2026</time></p>
             <p class="article-downloads">
         <a class="article-file-link" href="index.pdf" download="making-core-irrelevant.pdf">PDF</a>
         <a class="article-file-link" href="index.md" download="making-core-irrelevant.md">Markdown</a>
@@ -67,7 +67,7 @@
 <li><a href="#sources">Sources</a></li>
 </ul>
 <hr>
-<p>Same chain, same 21 million, same proof of work, not a new coin and not a campaign to leave Bitcoin. Bitcoin has an engineering problem. One implementation writes the menu most economic nodes download. That implementation's undocumented behavior is the target every alternative has to chase. That is a single point of failure dressed as decentralization.</p>
+<p>Same chain, same 21 million, same proof of work, not a new coin and not a campaign to leave Bitcoin. Bitcoin has an engineering problem. One implementation controls the default that nearly every node runs. That implementation's undocumented behavior is the target every alternative has to chase. That is a single point of failure dressed as decentralization.</p>
 <p>Bitcoin Core's review culture, release engineering, and reluctance to rush consensus changes are why the money rules have held. That record is not the dispute. The dispute is informal merge authority on a capturable architecture, concentrated funding, and an exit so costly it does not constrain who merges.</p>
 <p>The diagnosis of the implementation monopoly and the no-spec moat is in <em><a href="/articles/bitcoin-governance">Who Controls Bitcoin</a></em> and the <em><a href="/articles/bitcoin-governance-argument-map">Argument Map</a></em>. The verification work is in <em><a href="/articles/why-bitcoin-needs-a-specification">Why Bitcoin Needs a Specification</a></em>. The map of how the concentrations depend on each other is <em><a href="/articles/bitcoin-decentralization-dependency-graph">Bitcoin Decentralization: The Dependency Graph</a></em>. This article is what has to happen, in what order, and what failure looks like.</p>
 <hr>
@@ -86,8 +86,8 @@
 <p>DCG owns Foundry, the largest pool, and also owns Grayscale, the largest Bitcoin asset manager. Fortitude Mining is trying to go public under that same roof. There is no documented funding tie between DCG and the organizations that pay Core developers. There does not have to be. Hashrate, asset management, and mining infrastructure already sit in one parent company.</p>
 <hr>
 <h2 id="iii-why-miner-first-strategies-fail">III. Why Miner-First Strategies Fail</h2>
-<p>Miner campaigns without the entities that actually hold value show preference. They do not move the protocol. Protocol changes stick when the economic majority enforces them, because that is when refusing costs money. SegWit succeeded in 2017 not because miners wanted it but because economic nodes made non-compliance dangerous. A hashrate campaign that never gets that pressure fails even when the technical case is sound. People read those failures as hashrate problems. They are economic majority problems.</p>
-<p>Hashrate matters. Pool decentralization matters. Neither moves the protocol unless economically significant nodes adopt the change. Push miners first and you get a preference poll, not a rule change.</p>
+<p>Miner campaigns without the entities that actually hold value show preference. A campaign without majority hashrate does not move the protocol. SegWit activated through BIP148 pressure, the New York Agreement among miners and businesses, and BIP91 miner signaling together. Economic pressure was one of three levers. A hashrate campaign that never reaches a majority fails even when the technical case is sound. People read those failures as hashrate problems. A campaign without that majority only shows preference.</p>
+<p>Hashrate matters. Pool decentralization matters. A hashrate majority can enforce a stricter rule without any node adopting it. Miners cannot loosen the rules, and a campaign without majority hashrate, like BIP-110, only shows preference. Push miners first, short of that majority, and you get a preference poll, not a rule change.</p>
 <p>Implementation diversity is the precondition. Everything else waits on it. Consensus is the small part of a node. Close to 90% is not consensus. Wallet, policy, networking, index, RPC, and mempool sit in that remainder. A Core-derived client can change what it forwards. Knots did. It does not rewrite wallet, networking, and the rest of that surface as a separately designed program. A separately written client can, but only if it can prove it still enforces the same money rules. That proof is what the spec makes possible. That is why the moat dissolves when the spec exists.</p>
 <hr>
 <h2 id="iv-the-two-tracks-and-why-both-are-required">IV. The Two Tracks and Why Both Are Required</h2>
@@ -202,7 +202,7 @@
 </ul>
 </article>
         
-        <div class="article-share-bar" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="What Has to Happen, and in What Order" data-share-text="What Has to Happen, and in What Order: Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.">
+        <div class="article-share-bar" data-share-url="https://secsov.com/articles/making-core-irrelevant" data-share-title="What Has to Happen, and in What Order" data-share-text="What Has to Happen, and in What Order: One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.">
         <span class="share-label">Share</span>
         <div class="article-share-icons"></div>
     </div>

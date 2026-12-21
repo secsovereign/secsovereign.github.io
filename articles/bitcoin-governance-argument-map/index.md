@@ -35,7 +35,7 @@ Numbered arguments for debate and analysis. Narrative evidence, funding maps, an
 
 ## Part I. Structure and Power
 
-1. **Merge authority is the actual governance mechanism, not miners or nodes.** **Five** people hold merge authority on the reference client ([bitcoin/bitcoin](https://github.com/bitcoin/bitcoin)) today (e.g. after Gloria Zhao stepped down from that role). **Live GitHub permissions are authoritative**; rosters change; this document does not enumerate names. They decide what code enters releases. If code never merges, there is nothing for nodes to signal for. The bottleneck is upstream of any user choice.
+1. **Merge authority sets the default.** Miners can impose stricter rules, and Core followed what pools were mining when it cut its fee default in [PR #33106](https://github.com/bitcoin/bitcoin/pull/33106). Exchanges and sponsors choose the chain in a split. **Five** people hold merge authority on the reference client ([bitcoin/bitcoin](https://github.com/bitcoin/bitcoin)) today (e.g. after Gloria Zhao stepped down from that role). **Live GitHub permissions are authoritative**; rosters change; this document does not enumerate names. They decide what code enters releases. If code never merges, there is nothing for nodes to signal for. The bottleneck is upstream of any user choice.
 
 
 <figure class="article-chart chart-stackbar">

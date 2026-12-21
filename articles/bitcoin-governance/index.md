@@ -11,6 +11,13 @@
 ## Contents
 
 - [I. The Premise](#i-the-premise)
+  - [Developers set the default](#developers-set-the-default)
+  - [Exchanges and custodians decide which chain gets the name](#exchanges-and-custodians-decide-which-chain-gets-the-name)
+  - [Miners decide what goes into blocks](#miners-decide-what-goes-into-blocks)
+  - [Each group can block the others, so consensus freezes](#each-group-can-block-the-others-so-consensus-freezes)
+  - [The three groups are tied together by money and ownership](#the-three-groups-are-tied-together-by-money-and-ownership)
+  - [Everyone else holds keys under rules they don't set](#everyone-else-holds-keys-under-rules-they-don-t-set)
+  - [A crisis lets a few people decide quickly](#a-crisis-lets-a-few-people-decide-quickly)
 - [II. The Governance Reality](#ii-the-governance-reality)
 - [III. The Funding Map](#iii-the-funding-map)
 - [IV. The Personnel Revolving Door](#iv-the-personnel-revolving-door)
@@ -22,9 +29,69 @@
 
 ## I. The Premise
 
-Bitcoin is described, by default, as decentralized open-source software maintained by a global community of volunteers. That description is technically accurate and functionally misleading. **The network's consensus rules are decentralized. The development of the software that enforces those rules is not.** Roughly 99% of economic nodes run software from that single upstream lineage, overwhelmingly the Bitcoin Core project’s releases, with a minority on Core-derived forks that stay on Bitcoin. A small, interconnected group of funded developers decides what ships in that codebase. A smaller group holds merge authority. The people funding those developers have direct financial interests in specific protocol outcomes. When that funding map is examined alongside the personnel history and the decisions that have and have not been made over seventeen years, what emerges is not a conspiracy but **a structural capture vector:** through acculturated judgment, financial dependency, and the quiet exclusion of inconvenient arguments from legitimate venues.
+Three small groups can each change what Bitcoin becomes. Developers write the software that nearly every node runs by default. Exchanges, custodians and fund sponsors decide which chain carries the name and the liquidity. Miners decide what goes into blocks, and a majority of them can enforce a stricter rule on everyone else.
 
-This document presents the structural argument in full, supported by the adversarial funding and personnel evidence. It is intended as an analytical reference for reasoning about Bitcoin governance accurately. For a numbered argument map, see *[Bitcoin Governance: Argument Map](/articles/bitcoin-governance-argument-map)*. For why the structure produces these outcomes without requiring conspiracy, see *[The Social Layer Is the Attack Surface](/articles/bitcoin-social-capture)*.
+None of the three can stop the other two without risking a chain split, so contested changes to the consensus rules stall. The power that does get used moves to places where one group can act alone, in relay policy, block templates and what custodians let their customers do. That standoff only checks anyone while the three groups stay separate, and the money and ownership running between them keeps growing. Everyone else holds keys under rules they did not set, with no independently written client in wide use to switch to.
+
+### Developers set the default
+
+Developers control what ships, and what ships is what almost everyone runs. Bitcoin Core runs on about 90% of reachable nodes (*[Bitcoin Decentralization: The Dependency Graph](/articles/bitcoin-decentralization-dependency-graph)*), and five people hold its merge keys. Section II has the merge concentration, and Section III has the funding behind it.
+
+The network has never adopted a written specification of the consensus rules, so the dominant program defines them by default. An alternative client cannot prove it follows the same rules without matching Core's behavior, and every earlier serious attempt, btcd among them, was eventually caught diverging. That makes Core's choices the network's starting point, including which proposals reach review and which sit unmerged for years.
+
+The limit on this power is that nobody is forced to upgrade. In May 2026 only about 16% of nodes ran Core v30, the release that raised the `OP_RETURN` limit ([Clark Moody](https://bitcoin.clarkmoody.com/dashboard/)). Operators can lag or pick a different policy fork, but in 2025 the fork they picked, Knots, was still Core's code. They can refuse a release, and no separately written client is yet in wide enough use to switch to.
+
+### Exchanges and custodians decide which chain gets the name
+
+When chains split, the businesses holding users' coins decide which one is called Bitcoin and which one gets liquidity. Developers can refuse to merge a change, but they cannot stop those businesses from running other code and calling it Bitcoin.
+
+In the March 2013 split the deciding weight was where the economy ran. Most users and the services built on bitcoind were still on version 0.7, developers backed that chain, and BTCGuild and Slush downgraded their pools by hand ([BIP 50](https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki)). The split lasted about six hours ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/bitcoin-network-shaken-by-blockchain-fork-1363144448/)). In 2017 miners and businesses signed the New York Agreement, a private deal outside Core's process to activate SegWit and then double the block size by hard fork, using separate code called btc1. SegWit activated, and on November 8, 2017 the signers suspended the hard fork ([Digital Currency Group](https://dcgco.medium.com/bitcoin-scaling-agreement-at-consensus-2017-133521fe9a77)). When Luke's BLAKE2b fork launched in 2026, no major exchange listed it (*[Bitcoin Has Governance](/articles/bitcoin-has-governance)*).
+
+These businesses often choose to hand the decision to someone else. Bitfinex's 2017 terms for the SegWit2x split defined the real Bitcoin as the chain following the rules "set out from time to time in the repository https://github.com/bitcoin/bitcoin" ([terms as posted](https://www.reddit.com/r/Bitcoin/comments/74jd9k/in_the_case_of_two_chains_bitfinex_will_list_the/)). The Winklevoss ETF filing that year handed it to hashrate, picking the chain with the most cumulative difficulty over 48 hours ([filing excerpt](https://www.reddit.com/r/Bitcoin/comments/75rjuk/etf_coin_support_criteria_in_a_fork/)). BlackRock's IBIT prospectus says "the Sponsor shall determine" which network counts, with no guarantee it picks the most valuable fork ([Protos](https://protos.com/if-bitcoin-forks-the-spot-etfs-could-choose-the-winner/)). US spot ETFs held $111.09 billion in net assets on October 8, 2026 ([edgeX](https://pro.edgex.exchange/en-US/news/article/us-bitcoin-etf-assets-inflows-2026)), and Coinbase is custodian for more than 80% of US spot bitcoin ETF assets ([CryptoSlate](https://cryptoslate.com/?p=528753)). A handful of sponsors and one custodian now carry most of the weight on the name.
+
+### Miners decide what goes into blocks
+
+A majority of hashrate can add a rule to Bitcoin without asking anyone. A soft fork only tightens the rules, so nodes that never upgraded still accept the resulting blocks ([Mastering Bitcoin](https://github.com/bitcoinbook/bitcoinbook)). If pools holding most of the hashrate orphan every block containing some kind of transaction, that transaction is effectively banned, and no node operator has to agree. Mike Hearn made the point in 2014. Node operators believed miners only decide the order of transactions, and a soft fork breaks that guarantee ([PR #5000](https://github.com/bitcoin/bitcoin/pull/5000)).
+
+Few hands hold that lever. In the seven days ending November 28, 2026, Foundry mined about 24.7% of blocks and AntPool about 23.1%, and the top five pools mined about 80%. Under Stratum V1, which still carries most hashrate, the pool picks every transaction. F2Pool has already filtered transactions once and reversed only after public pressure.
+
+Miners also move the default from below. In 2025 PR #33106 cut Core's minimum relay fee tenfold to 0.1 sat/vB ([PR #33106](https://github.com/bitcoin/bitcoin/pull/33106)). The stated reason was the exchange rate, and reviewers backed it because pools were already mining those transactions. One commenter warned that the five or six pool operators involved "might enforce a blacklist under duress." Miners cannot loosen the rules, since nodes reject blocks that break them, and they declined to back BIP-110. Inside those limits they shape both the blocks and the software that relays transactions to them.
+
+### Each group can block the others, so consensus freezes
+
+A consensus change that needs new software to validate needs all three groups, and any one of them can stop it. Developers stop it by keeping it out of the default, which leaves its backers to split off on other code. Miners stop a soft fork by refusing to signal or mine it, which left BIP-110's backers on a minority chain after signaling peaked at 2.53% against a 55% threshold. Exchanges and custodians stop a fork by refusing to list it or credit it. A stricter rule enforced by a hashrate majority is the one change that needs nobody's software, and the economy's only answer to it is to fork away from that hashrate, the costliest move any group has.
+
+The blocksize war showed what happens when they disagree. It took 2015 to 2017, and every option was blocked except SegWit. The capacity hard fork was dropped and Bitcoin Cash left. Taproot shipped in 2021 because nobody with a veto opposed it, and even then the activation method was settled through pull requests inside Core. Changes that pass are the ones none of the three groups objects to.
+
+With consensus frozen, the changes that do happen are ones a single group can make alone. Developers changed relay policy in 2025 by raising the `OP_RETURN` default and cutting the minimum relay fee. Pools choose what goes into each template. Custodians decide what customers can withdraw, and fund sponsors decide which chain the shares will track. None of these needs anyone else to agree, which is why the real changes to Bitcoin now happen there and not in the consensus rules.
+
+### The three groups are tied together by money and ownership
+
+The standoff only protects anyone while the three groups have separate interests, and the ties between them are growing. Section III maps developer funding in full, and the ties below are the ones that cross between groups. None of them shows coordination, and none is needed for the check to weaken.
+
+- **Fund money pays for the developer pipeline.** VanEck gives Brink 5% of its spot ETF profits, and Coinbase has given Brink $3.6 million. Coinbase is custodian for most US spot ETF bitcoin. Brink funded the maintainer who merged 56% of Core changes in 2025, and nearly every developer who became a maintainer after 2022 went through Brink first.
+- **The largest pool shares an owner with a fund sponsor.** Digital Currency Group owns Foundry and Grayscale. DCG also convened the 2017 New York Agreement, the industry deal that tried to change consensus outside Core.
+- **The sponsor keeps the fork choice.** IBIT's prospectus gives its sponsor the call on which chain counts in a hard fork.
+
+The people who pay for the default and the people who would choose the chain in a split increasingly overlap. Bitcoin is capturable rather than captured, and the line between the two is whether these groups stay independent of each other. Each tie above moves them closer.
+
+### Everyone else holds keys under rules they don't set
+
+A private key controls coins only for as long as the rules keep honoring it, and holders do not set the rules. BIP-361, assigned a number in February 2026, would first stop payments to quantum-vulnerable addresses and then, two years later, restrict spending from them ([BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)). It counts keys that never migrate and stay unspendable as a benefit, calling the result supply discipline. Chaincode estimates 4 to 10 million BTC is potentially exposed ([Chaincode report](https://chaincode.com/bitcoin-post-quantum.pdf)).
+
+Running a node does not change that. A node checks every block, but a soft fork tightens the rules without asking it, and the node keeps following the chain. Refusing a release only moves an operator to another build of Core's code, as the move to Knots showed. Core's June 2025 relay statement names the freedom to run any software as the network's main safeguard against coercion ([Bitcoin Core](https://bitcoincore.org/en/2025/06/06/relay-statement/)). No independently written client is in wide use to make that freedom real, and the only exit dissenters have found is a new proof of work that no major exchange listed.
+
+Holders with coins at an exchange or in an ETF have less. They cannot refuse a release, and in a split the sponsor or custodian chooses their chain.
+
+### A crisis lets a few people decide quickly
+
+The standoff holds until an emergency makes waiting look more dangerous than acting. Then the decisions are made by whoever can act fastest, which is the concentrated part of each group.
+
+CVE-2018-17144 shows how small that room is. On September 17, 2018 an outside developer reported a crash bug to three Core developers and two people at other projects. Within three hours Matt Corallo found it could also create bitcoin from nothing. He reached Slush Pool's CEO and CTO, and the pool upgraded before the patch was public. Mara van der Laan, then known as Wladimir, merged the fix about eight and a half hours after the report, and the inflation half was withheld while miners and businesses upgraded ([Bitcoin Core disclosure](https://bitcoincore.org/en/2018/09/20/notice/)). The response worked, and about a dozen people made it. The 2013 split was settled the same way within about six hours, in what a Princeton analysis called centralized decision-making that saved the day.
+
+Quantum risk is the next candidate. On December 7, 2026, ten developers posted a backup signature design on Delving Bitcoin with P-521 and SHRINCS spending paths, after Bitcoin fell below $50,000 and after theoretical quantum papers on lattice cryptography ([TheStreet](https://www.thestreet.com/crypto/markets/bitcoin-developers-unveil-plan-b-amid-ai-quantum-fears)). Nine firms including BlackRock, Coinbase, Fidelity, Strategy and Galaxy pledged to help fund, review and test it. No attack on Bitcoin's signatures has been shown. Developers drafting a consensus change three days after a price drop, with the largest fund sponsor and custodian pledging to fund its review, is the alignment that removes the standoff's check. The design leaves existing coins where they are. Whether a freeze like BIP-361 follows, and on what timeline, would be settled by the people in that room.
+
+The fixes for each group are in *[Bitcoin Decentralization: The Dependency Graph](/articles/bitcoin-decentralization-dependency-graph)* and *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*. The sections below start with the developer group, because its default is the one the other two groups have so far chosen to follow.
 
 ---
 
@@ -365,7 +432,7 @@ Implementation diversity is the structural fix, not a personnel change at Core. 
 - *[The Adversarial Default](/articles/the-adversarial-default)*: defense of toxic maximalism as immune system under capturable architecture
 - *[What Bitcoin's Stalled Proposals Tell You](/articles/what-bitcoins-stalled-proposals-tell-you)*: research-complete improvements that never shipped
 - *[Why Bitcoin Needs a Specification](/articles/why-bitcoin-needs-a-specification)*: human-readable spec as governance infrastructure
-- *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*: sequencing, economic-majority vs miner signaling, floor/mid/ceiling through 2028
+- *[What Has to Happen, and in What Order](/articles/making-core-irrelevant)*: sequencing across the three groups that can move Bitcoin, floor/mid/ceiling through 2028
 - *[Bitcoin Decentralization: The Dependency Graph](/articles/bitcoin-decentralization-dependency-graph)*: how the concentrations depend on each other, and the order that makes each next fix cheaper
 - *[The Coordination Gap](/articles/bitcoins-hidden-crisis)*: social coordination vs technical consensus
 

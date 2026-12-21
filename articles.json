@@ -10,13 +10,13 @@
       "slug": "bitcoin-governance",
       "title": "Who Controls Bitcoin",
       "published": "2026-04-03",
-      "updated": "2026-11-28"
+      "updated": "2026-12-21"
     },
     {
       "slug": "bitcoin-governance-argument-map",
       "title": "Bitcoin Governance: Argument Map",
       "published": "2026-04-03",
-      "updated": "2026-11-28"
+      "updated": "2026-12-21"
     },
     {
       "slug": "bitcoin-social-capture",
@@ -113,9 +113,9 @@
     {
       "slug": "making-core-irrelevant",
       "title": "What Has to Happen, and in What Order",
-      "description": "Why miner signaling fails without economic nodes, why the spec track and the pool track have to run together, and what floor, mid, and ceiling look like through the 2028 halving.",
+      "description": "One implementation controls the default. A hashrate majority can enforce a stricter rule. The spec track and the pool track still have to run together, through the 2028 halving.",
       "published": "2026-08-22",
-      "updated": "2026-11-29"
+      "updated": "2026-12-21"
     },
     {
       "slug": "the-vertical-layer-problem",
@@ -137,14 +137,15 @@
       "description": "ETF filings disclose a loose community of core developers. The public record shows five merge keys, no written review minimum, and no tested exit from the Core lineage.",
       "published": "2026-10-30",
       "unsigned": true,
-      "listed": "2026-11-03"
+      "listed": "2026-11-03",
+      "updated": "2026-12-21"
     },
     {
       "slug": "bitcoin-decentralization-dependency-graph",
       "title": "Bitcoin Decentralization: The Dependency Graph",
       "description": "How Bitcoin's centralization vectors depend on each other, and why fixing them in order makes each next fix cheaper.",
       "published": "2026-11-28",
-      "updated": "2026-11-29"
+      "updated": "2026-12-21"
     },
     {
       "slug": "bitcoin-has-governance",

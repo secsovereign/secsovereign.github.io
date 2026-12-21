@@ -17,7 +17,7 @@
 
 ---
 
-Same chain, same 21 million, same proof of work, not a new coin and not a campaign to leave Bitcoin. Bitcoin has an engineering problem. One implementation writes the menu most economic nodes download. That implementation's undocumented behavior is the target every alternative has to chase. That is a single point of failure dressed as decentralization.
+Same chain, same 21 million, same proof of work, not a new coin and not a campaign to leave Bitcoin. Bitcoin has an engineering problem. One implementation controls the default that nearly every node runs. That implementation's undocumented behavior is the target every alternative has to chase. That is a single point of failure dressed as decentralization.
 
 Bitcoin Core's review culture, release engineering, and reluctance to rush consensus changes are why the money rules have held. That record is not the dispute. The dispute is informal merge authority on a capturable architecture, concentrated funding, and an exit so costly it does not constrain who merges.
 
@@ -55,9 +55,9 @@ DCG owns Foundry, the largest pool, and also owns Grayscale, the largest Bitcoin
 
 ## III. Why Miner-First Strategies Fail
 
-Miner campaigns without the entities that actually hold value show preference. They do not move the protocol. Protocol changes stick when the economic majority enforces them, because that is when refusing costs money. SegWit succeeded in 2017 not because miners wanted it but because economic nodes made non-compliance dangerous. A hashrate campaign that never gets that pressure fails even when the technical case is sound. People read those failures as hashrate problems. They are economic majority problems.
+Miner campaigns without the entities that actually hold value show preference. A campaign without majority hashrate does not move the protocol. SegWit activated through BIP148 pressure, the New York Agreement among miners and businesses, and BIP91 miner signaling together. Economic pressure was one of three levers. A hashrate campaign that never reaches a majority fails even when the technical case is sound. People read those failures as hashrate problems. A campaign without that majority only shows preference.
 
-Hashrate matters. Pool decentralization matters. Neither moves the protocol unless economically significant nodes adopt the change. Push miners first and you get a preference poll, not a rule change.
+Hashrate matters. Pool decentralization matters. A hashrate majority can enforce a stricter rule without any node adopting it. Miners cannot loosen the rules, and a campaign without majority hashrate, like BIP-110, only shows preference. Push miners first, short of that majority, and you get a preference poll, not a rule change.
 
 Implementation diversity is the precondition. Everything else waits on it. Consensus is the small part of a node. Close to 90% is not consensus. Wallet, policy, networking, index, RPC, and mempool sit in that remainder. A Core-derived client can change what it forwards. Knots did. It does not rewrite wallet, networking, and the rest of that surface as a separately designed program. A separately written client can, but only if it can prove it still enforces the same money rules. That proof is what the spec makes possible. That is why the moat dissolves when the spec exists.
 
