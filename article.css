@@ -316,6 +316,48 @@ body {
     text-underline-offset: 2px;
 }
 
+.bip-source {
+    margin: 1.5rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--border);
+    font-family: 'Courier New', monospace;
+    font-size: 0.88rem;
+}
+
+.article-wrap > .bip-source {
+    margin: 0 0 1.75rem;
+}
+
+.bip-source h2 {
+    margin: 0 0 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.bip-source p {
+    margin: 0;
+    color: var(--secondary);
+    line-height: 1.55;
+}
+
+.bip-source a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.bip-source a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.bip-source code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.86em;
+}
+
 .bip-related {
     margin: 2rem 0 0;
     padding: 1rem 0 0;

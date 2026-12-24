@@ -11,6 +11,8 @@ const { renderOpcodeAtlasBlocks } = require('./opcode-atlas-html');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://secsov.com';
+const GITHUB_REPO = 'https://github.com/secsovereign/secsovereign.github.io';
+const GITHUB_BIPS = `${GITHUB_REPO}/tree/main/bips`;
 const MMDC = path.join(ROOT, 'node_modules', '.bin', 'mmdc');
 const FAVICON_LINKS = `<link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -238,6 +240,26 @@ function articleUrl(slug) {
 
 function bipPath(slug) {
   return `/bips/${slug}`;
+}
+
+function githubBipMarkdownUrl(slug) {
+  return `${GITHUB_REPO}/blob/main/bips/${slug}/index.md`;
+}
+
+function bipSourceIndexHtml() {
+  return `<section class="bip-source" aria-label="Propose a change">
+            <h2>Propose a change</h2>
+            <p>These pre-proposals are hosted in <a href="${GITHUB_REPO}">secsovereign/secsovereign.github.io</a>. The Markdown source is under <a href="${GITHUB_BIPS}"><code>bips/</code></a>. To propose a revision, open a pull request against that repository and edit <code>bips/{slug}/index.md</code>. A pull request written by an AI agent is welcome on the same terms as any other.</p>
+        </section>`;
+}
+
+function bipSourceHtml(slug) {
+  const mdUrl = githubBipMarkdownUrl(slug);
+  const pathLabel = escapeHtml(`bips/${slug}/index.md`);
+  return `<aside class="bip-source" aria-label="Propose a change">
+        <h2>Propose a change</h2>
+        <p>This pre-proposal is hosted in <a href="${GITHUB_REPO}">secsovereign/secsovereign.github.io</a>. The Markdown source is <a href="${mdUrl}"><code>${pathLabel}</code></a>. To propose a revision, open a pull request against that file. A pull request written by an AI agent is welcome on the same terms as any other.</p>
+    </aside>`;
 }
 
 function bipUrl(slug) {
@@ -551,7 +573,7 @@ function bipMetaHtml(bip) {
             <p class="article-dates">${parts.join('<span class="article-meta-sep" aria-hidden="true">·</span>')}</p>
             ${documentDownloadsHtml(bip.slug)}
         </div>
-        <p class="article-origin">Bitcoin Improvement Pre-Proposal: not yet a numbered BIP.</p>
+        <p class="article-origin">Bitcoin Improvement Pre-Proposal: not yet a numbered BIP. <a href="${esc(githubBipMarkdownUrl(bip.slug))}">Source on GitHub</a>.</p>
     </header>`;
 }
 
@@ -711,7 +733,7 @@ function renderPage({
 `;
 }
 
-function renderListIndex({ title, description, canonicalPath, intro, itemsHtml, navLabel, filterHtml = '' }) {
+function renderListIndex({ title, description, canonicalPath, intro, itemsHtml, navLabel, filterHtml = '', extraHtml = '' }) {
   const desc = escapeHtml(description);
   const fullTitle = escapeHtml(`${title} | SecureSovereign`);
   const url = `${SITE}${canonicalPath}`;
@@ -757,7 +779,7 @@ function renderListIndex({ title, description, canonicalPath, intro, itemsHtml, 
             <h1>${escapeHtml(title)}</h1>
             <p class="article-index-intro">${escapeHtml(intro)}</p>
             ${filterHtml}
-        </header>
+        </header>${extraHtml ? `\n        ${extraHtml}` : ''}
         <ul class="article-index-list">${itemsHtml}</ul>
     </div>
 </body>
@@ -833,6 +855,7 @@ function renderBipsIndex(bips, proposals) {
     itemsHtml: renderProposalIndexItems(items, bips),
     navLabel: 'Proposals',
     filterHtml: proposalFilterNav('bip'),
+    extraHtml: bipSourceIndexHtml(),
   });
 }
 
@@ -885,7 +908,7 @@ const LLMS_SECTIONS = [
       { title: 'Bitcoin Relationship Map', url: `${SITE}/map`, note: 'Sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality. The interactive graph is the page. A static image is at /map/card.png.' },
       { title: 'Article index', url: `${SITE}/articles`, note: 'Curated list of all long-form articles with one-line summaries.' },
       { title: 'Proposal index', url: `${SITE}/proposals`, note: 'Protocol pre-proposals and work offered to a named funder.' },
-      { title: 'BIP filter', url: `${SITE}/bips`, note: 'BIP-only filter of /proposals. Not numbered or submitted to the BIP process.' },
+      { title: 'BIP filter', url: `${SITE}/bips`, note: 'BIP-only filter of /proposals. Not numbered or submitted to the BIP process. Source Markdown is on GitHub; open a pull request to propose a change.' },
       { title: 'Full text (articles + BIP pre-proposals)', url: `${SITE}/llms-full.txt`, note: 'Concatenated Markdown of every article and BIP pre-proposal for single-fetch ingestion.' },
     ],
   },
@@ -915,6 +938,9 @@ const LLMS_SECTIONS = [
   {
     title: 'BIP pre-proposals',
     bipSlugs: ['static-per-output-miner-fee', 'dynamic-escalation-per-output-fee', 'permanent-data-channel-closure'],
+    links: [
+      { title: 'BIP source on GitHub', url: GITHUB_BIPS, note: 'Markdown for the pre-proposals lives in secsovereign/secsovereign.github.io under bips/. Open a pull request against bips/{slug}/index.md to propose a change, including a pull request written by an AI agent.' },
+    ],
   },
   {
     title: 'Monetary sovereignty',
@@ -973,6 +999,7 @@ function buildLlmsTxt(articles, bips, proposals) {
     '- HTML BIP: `https://secsov.com/bips/{slug}`',
     '- BIP Markdown source (canonical): `https://secsov.com/bips/{slug}/index.md`',
     '- BIP PDF snapshot: `https://secsov.com/bips/{slug}/index.pdf`',
+    `- BIP GitHub source (pull requests): \`${GITHUB_BIPS}\``,
     '- Bare slug redirect: `https://secsov.com/{slug}` → `/articles/{slug}` (via 404 handler)',
     '',
     '**Recommended reading order — blockspace cluster:**',
@@ -1386,7 +1413,7 @@ async function main() {
       metaBlock: bipMetaHtml(bip),
       publishedMeta,
       navParent: { href: '/proposals', label: 'Proposals' },
-      afterBody: bipRelatedFooterHtml(bip, bips),
+      afterBody: bipRelatedFooterHtml(bip, bips) + bipSourceHtml(bip.slug),
       jsonLd: articleJsonLd({
         title: bipDocTitle,
         description,
@@ -1404,7 +1431,7 @@ async function main() {
       slug: bip.slug,
       title: bip.title,
       kind: 'bip',
-      bodyHtml: bodyHtml + bipRelatedFooterHtml(bip, bips),
+      bodyHtml: bodyHtml + bipRelatedFooterHtml(bip, bips) + bipSourceHtml(bip.slug),
       canonicalUrl: bipUrl(bip.slug),
       markdownUrl: `${SITE}/bips/${bip.slug}/index.md`,
       metaLines: [

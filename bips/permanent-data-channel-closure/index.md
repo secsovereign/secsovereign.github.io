@@ -8,6 +8,7 @@
   - [Unreferenced push analysis](#unreferenced-push-analysis)
   - [Witness item classification](#witness-item-classification)
 - [Rationale](#rationale)
+  - [Why a later template is not a soft fork](#why-a-later-template-is-not-a-soft-fork)
 - [Backwards Compatibility](#backwards-compatibility)
 - [Reference Implementation](#reference-implementation)
 - [Calibration Checklist](#calibration-checklist)
@@ -150,7 +151,9 @@ Bare multisig and all other non-template forms are invalid.
 
 **Rule 2.** On inputs whose prevout was created at or after `activation_height`, individual OP_PUSHDATA payloads in that input's `scriptSig` and script-argument witness items exceeding 256 bytes are invalid, except for the redeemScript push in BIP16 scriptSigs. Script-argument witness items are witness stack elements passed to the script interpreter as inputs, excluding witness scripts, Tapleaf scripts, control blocks, annexes, and Taproot key-path signatures. Rule 2 does not apply to `scriptPubKey` (Rule 1) or to grandfathered inputs.
 
-**Rule 3.** Spending undefined witness versions or Tapleaf versions is invalid. Creating outputs with undefined witness versions is already invalid under Rule 1: those scriptPubKeys are not a defined template. A future soft fork that defines a new witness version must add the corresponding template to the Rule 1 whitelist in the same deployment that defines spending rules. There is no pre-creation window.
+**Rule 3.** Spending undefined witness versions or Tapleaf versions is invalid. Creating outputs with undefined witness versions is already invalid under Rule 1: those scriptPubKeys are not a defined template.
+
+**Caveat.** Adding a new witness-version template to the Rule 1 whitelist later is not a soft fork of this ruleset. After activation, enforcing nodes reject those outputs. Making a previously invalid output valid loosens the rules, so unupgraded nodes reject the new blocks. See [Why a later template is not a soft fork](#why-a-later-template-is-not-a-soft-fork).
 
 **Rule 4.** Witness stacks with a Taproot annex are invalid.
 
@@ -269,9 +272,21 @@ With Taproot, branching conditions can be evaluated off-chain, revealing only th
 
 ### Why Undefined Witness Versions Are Closed to Creation and Spending
 
-Undefined witness versions have unlimited witness stack sizes, creating an unconstrained embedding surface. Rule 3 closes spending. Rule 1 already closes creation: an undefined-version scriptPubKey is not a defined template. Leaving creation valid would park a new class of hash-channel UTXOs and is not required for upgrades.
+Undefined witness versions have unlimited witness stack sizes, creating an unconstrained embedding surface. Rule 3 closes spending. Rule 1 already closes creation: an undefined-version scriptPubKey is not a defined template. Leaving creation valid would park a new class of hash-channel UTXOs.
 
-A future witness version is added the same way P2TR was added: one soft fork that both whitelists the output template and defines spending rules. Senders do not need a pre-creation window. Pre-activation UTXOs, including any rare undefined-version outputs that already exist, remain spendable under grandfathering.
+### Why a later template is not a soft fork
+
+This BIP itself is a soft fork of current Bitcoin. It rejects outputs and spends that today's rules accept. Core v28.1 accepts a witness v2 output; Rule 1 does not.
+
+It does not keep the upgrade path that made P2TR a soft fork. BIP 141 treats an unknown witness version as anyone-can-spend, with no witness-stack size limit. Taproot could activate as a soft fork because witness v1 outputs were already valid to create, and the new rules only added spending constraints. Old nodes still accepted those spends.
+
+After this BIP activates, undefined witness versions cannot be created or spent. A later deployment that adds witness v2, or any other new `scriptPubKey` template, makes previously invalid outputs valid. Nodes that still enforce this BIP reject those blocks. That is a hard fork of the post-activation ruleset. Whitelisting a new template is the loosening step. Defining spend rules for an output that is already valid would have been the soft-fork step, and this BIP removes that starting point.
+
+The same break applies to the other closed upgrade hooks. BIP 341 leaves an undefined Tapleaf version successful, and leaves the annex undefined, so a later soft fork can assign meaning by tightening. BIP 342 makes `OP_SUCCESS` succeed so a later soft fork can define the opcode by tightening. Rules 3, 4, and 6 make those paths invalid. Defining them later is a loosening relative to this BIP.
+
+Soft forks that only tighten these rules remain possible. Soft forks that introduce a new output template, witness version, Tapleaf version, annex meaning, or `OP_SUCCESS` opcode do not.
+
+Pre-activation UTXOs, including any rare undefined-version outputs that already exist, remain spendable under grandfathering. Grandfathering does not reopen creation of new undefined-version outputs.
 
 ### Why BIP141 Weight Is Unchanged
 
@@ -308,6 +323,8 @@ Some wallet software, including certain Miniscript compilers, habitually creates
 Rules 8 and 9 require wallets and transaction construction libraries to track aggregate witness byte consumption per input and per transaction. Rules 12 and 13 require P2WSH constructors to avoid unreferenced pushes and to stay within `max_witness_script_push_bytes`. The calibration checklist must confirm that no legitimate high-witness-count use case (Lightning channel opens, complex multisig, CoinJoin, large P2WSH) is invalidated at correctly calibrated parameter values.
 
 Wallets that do not update will produce transactions that enforcing nodes reject at and after `activation_height`. The minimum one-year signaling window provides time for updates. As with the per-output fee BIPs, updates should be complete before activation.
+
+A later consensus upgrade that needs a new output template, witness version, Tapleaf version, annex, or `OP_SUCCESS` opcode cannot deploy as a soft fork of this ruleset. Nodes that keep enforcing Rules 1, 3, 4, and 6 reject those blocks. See [Why a later template is not a soft fork](#why-a-later-template-is-not-a-soft-fork).
 
 ---
 
@@ -600,6 +617,8 @@ Same as V0 except `0xae` = 0, `0xaf` = 0, `0xba` = 3. SUCCESS bytes are already 
 
 **Undefined-version creation.** Rule 1 and Rule 3 must agree: undefined witness-version outputs cannot be created after activation and cannot be spent except via grandfathered pre-activation UTXOs. Implementations that allow creation while rejecting spends, or the reverse, will split the chain.
 
+**Upgrade path.** Closing undefined witness versions, undefined Tapleaf versions, the annex, and `OP_SUCCESS` also closes the soft-fork hooks those features were reserved for. A later upgrade that reopens any of those paths is a hard fork of this ruleset unless every enforcing node adopts the new rules together.
+
 **Aggregate limit manipulation.** An attacker who knows the `max_witness_bytes_per_tx` limit could construct transactions that stay just below it across many transactions, accumulating a fragmented payload. The per-output fee BIPs price each such transaction through its output count, so aggregate data embedding volume remains proportional to aggregate fee spend. This is the intended outcome. Fragmentation across many transactions in one block remains possible up to the weight limit. A per-block data cap is rejected: it collides with high-throughput monetary blocks (batch payouts, many channel closes, several CoinJoins). That path is priced by the per-output fee, not by a fourth aggregate.
 
 **Witness item classification.** The exclusion of witness scripts, Tapleaf scripts, control blocks, annexes, and key-path signatures from the aggregate counts must be specified precisely and implemented identically across all compliant implementations. Classification errors that treat script material as data (or vice versa) produce consensus failures. Witness scripts and Tapleaf scripts are instead governed by Rules 10 through 13. The calibration checklist requires a shared witness item classification algorithm before submission.
@@ -610,6 +629,7 @@ Same as V0 except `0xae` = 0, `0xaf` = 0, `0xba` = 3. SUCCESS bytes are already 
 
 ## Revision history
 
+- 2026-12-24. Corrected the upgrade claim. After this BIP, adding a new output template or witness version is a hard fork of the post-activation rules, not a P2TR-style soft fork. The same caveat applies to undefined Tapleaf versions, the annex, and `OP_SUCCESS`.
 - 2026-10-27. Rules 10 and 12 use a live-path walk. A key or key-hash immediately before `OP_ELSE` or `OP_ENDIF` is referenced when a signature check on that branch consumes it. BOLT 3 `to_local` passes. Rule 7 remains a Tapscript `OP_IF` / `OP_NOTIF` ban.
 - 2026-10-27. `OP_PICK` and `OP_ROLL` are 2. `OP_CHECKMULTISIG` and `OP_CHECKMULTISIGVERIFY` stay 1 in v0 and 0 in tapscript. The v0 tail pops `3 + nKeys + nSigs` items. An earlier note that those grids were unchanged is withdrawn.
 

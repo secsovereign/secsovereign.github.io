@@ -221,6 +221,18 @@ figure,
   color: #0b6cb3;
 }
 
+.bip-source {
+  border-top-color: #d3cdc2;
+}
+
+.bip-source h2 {
+  color: #5e5a54;
+}
+
+.bip-source a {
+  color: #0b6cb3;
+}
+
 /* Mermaid and site charts stay dark so SVG palettes remain readable. */
 .article-chart {
   background: #161616;

@@ -12,6 +12,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 - HTML BIP: `https://secsov.com/bips/{slug}`
 - BIP Markdown source (canonical): `https://secsov.com/bips/{slug}/index.md`
 - BIP PDF snapshot: `https://secsov.com/bips/{slug}/index.pdf`
+- BIP GitHub source (pull requests): `https://github.com/secsovereign/secsovereign.github.io/tree/main/bips`
 - Bare slug redirect: `https://secsov.com/{slug}` → `/articles/{slug}` (via 404 handler)
 
 **Recommended reading order — blockspace cluster:**
@@ -40,7 +41,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 - [Bitcoin Relationship Map](https://secsov.com/map): Sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality. The interactive graph is the page. A static image is at /map/card.png.
 - [Article index](https://secsov.com/articles): Curated list of all long-form articles with one-line summaries.
 - [Proposal index](https://secsov.com/proposals): Protocol pre-proposals and work offered to a named funder.
-- [BIP filter](https://secsov.com/bips): BIP-only filter of /proposals. Not numbered or submitted to the BIP process.
+- [BIP filter](https://secsov.com/bips): BIP-only filter of /proposals. Not numbered or submitted to the BIP process. Source Markdown is on GitHub; open a pull request to propose a change.
 - [Full text (articles + BIP pre-proposals)](https://secsov.com/llms-full.txt): Concatenated Markdown of every article and BIP pre-proposal for single-fetch ingestion.
 
 ## Bitcoin governance
@@ -71,6 +72,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 
 ## BIP pre-proposals
 
+- [BIP source on GitHub](https://github.com/secsovereign/secsovereign.github.io/tree/main/bips): Markdown for the pre-proposals lives in secsovereign/secsovereign.github.io under bips/. Open a pull request against bips/{slug}/index.md to propose a change, including a pull request written by an AI agent.
 - [Static Per-Output Miner Fee](https://secsov.com/bips/static-per-output-miner-fee): Pre-proposal: consensus transaction-fee floor of a fixed satoshi amount per new non-coinbase output; prices UTXO-slot cost. Soft fork, not extra mint.
 - [Dynamic Escalation of the Per-Output Miner Fee](https://secsov.com/bips/dynamic-escalation-per-output-fee): Pre-proposal companion: EMA/p25 dynamic escalation on top of the static per-output fee to prevent long-run economic decay. Depends on static fee BIP.
 - [Permanent Data Channel Closure](https://secsov.com/bips/permanent-data-channel-closure): Pre-proposal: permanent consensus closure of data embedding channels (256-byte per-item caps, aggregate witness limits, output template whitelist, Tapleaf and P2WSH unreferenced-push analysis with a 256-byte stack_items_read appendix). BIP141 weight unchanged. Complements the per-output fee BIPs.
