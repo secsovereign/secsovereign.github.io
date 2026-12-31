@@ -892,6 +892,7 @@ const LLMS_ARTICLE_NOTES = {
   'making-core-irrelevant': 'What has to happen, and in what order: economic-majority vs miner signaling, formal-spec implementation plus successor-pool tracks, floor/mid/ceiling through the 2028 halving, and what failure looks like.',
   'the-vertical-layer-problem': 'The consensus layer is horizontal. The software that implements it is not. A dictator is a good way to ship a kernel and a bad way to write Bitcoin node software. Cheap governance exit against a spec, not a chain fork.',
   'the-enclosure-of-dissent': 'Four gates (venue, merge, template, economic) decide whether a change is heard. Institutional money selects for people who keep disputes quiet, and exit is expensive because there is no written specification apart from Core\'s code.',
+  'bitcoin-relationship-map': 'What a line on the map means, the method, the December 1, 2026 counts, and the nine findings. A citation is not a finding of misconduct.',
 };
 
 const LLMS_BIP_NOTES = {
@@ -906,6 +907,7 @@ const LLMS_SECTIONS = [
     links: [
       { title: 'Homepage', url: `${SITE}/`, note: 'Author bio, expertise, project disclosures, links to writing, proposals, and the relationship map.' },
       { title: 'Bitcoin Relationship Map', url: `${SITE}/map`, note: 'Sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality. The interactive graph is the page. A static image is at /map/card.png.' },
+      { title: 'The Bitcoin Relationship Map (report)', url: `${SITE}/articles/bitcoin-relationship-map`, note: 'What a line means, how a line is drawn, the December 1, 2026 counts, and the nine findings. A citation is not a finding of misconduct.' },
       { title: 'Article index', url: `${SITE}/articles`, note: 'Curated list of all long-form articles with one-line summaries.' },
       { title: 'Proposal index', url: `${SITE}/proposals`, note: 'Protocol pre-proposals and work offered to a named funder.' },
       { title: 'BIP filter', url: `${SITE}/bips`, note: 'BIP-only filter of /proposals. Not numbered or submitted to the BIP process. Source Markdown is on GitHub; open a pull request to propose a change.' },
@@ -925,6 +927,7 @@ const LLMS_SECTIONS = [
       'bitcoin-core-the-biggest-fallacies',
       'what-bitcoins-stalled-proposals-tell-you',
       'the-enclosure-of-dissent',
+      'bitcoin-relationship-map',
     ],
   },
   {
