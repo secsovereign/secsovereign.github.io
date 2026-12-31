@@ -38,6 +38,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 
 - [Homepage](https://secsov.com/): Author bio, expertise, project disclosures, links to writing, proposals, and the relationship map.
 - [Bitcoin Relationship Map](https://secsov.com/map): Sourced map of the people, companies, funds, miners, and wallets around Bitcoin. Every link cites a page or a filing and is tiered by source quality. The interactive graph is the page. A static image is at /map/card.png.
+- [The Bitcoin Relationship Map (report)](https://secsov.com/articles/bitcoin-relationship-map): What a line means, how a line is drawn, the December 1, 2026 counts, and the nine findings. A citation is not a finding of misconduct.
 - [Article index](https://secsov.com/articles): Curated list of all long-form articles with one-line summaries.
 - [Proposal index](https://secsov.com/proposals): Protocol pre-proposals and work offered to a named funder.
 - [BIP filter](https://secsov.com/bips): BIP-only filter of /proposals. Not numbered or submitted to the BIP process.
@@ -55,6 +56,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 - [Bitcoin Core: The Biggest Fallacies](https://secsov.com/articles/bitcoin-core-the-biggest-fallacies): Eight rebuttals to Core monopoly defenses: contributor count, adoption, rough consensus, conservatism, reviewer pool. Companion to Argument Map.
 - [What Bitcoin's Stalled Proposals Tell You](https://secsov.com/articles/what-bitcoins-stalled-proposals-tell-you): Dandelion, UTXO commitments, Erlay, wallet/node split, formal verification: stalled in Core vs shipped in Commons; OP_RETURN/Knots policy monoculture; 83-byte cap belongs at consensus (Permanent Data Channel Closure).
 - [The Enclosure of Dissent: How Bitcoin Rebuilt the Gatekeeper](https://secsov.com/articles/the-enclosure-of-dissent): Four gates (venue, merge, template, economic) decide whether a change is heard. Institutional money selects for people who keep disputes quiet, and exit is expensive because there is no written specification apart from Core's code.
+- [The Bitcoin Relationship Map](https://secsov.com/articles/bitcoin-relationship-map): What a line on the map means, the method, the December 1, 2026 counts, and the nine findings. A citation is not a finding of misconduct.
 
 ## Implementation diversity and specification
 
@@ -137,6 +139,7 @@ This site publishes **long-form reference articles**, **BIP pre-proposals**, **w
 - [Bitcoin Decentralization: The Dependency Graph (Markdown source)](https://secsov.com/articles/bitcoin-decentralization-dependency-graph/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Bitcoin Has Governance, and It Is an Informal Oligarchy (Markdown source)](https://secsov.com/articles/bitcoin-has-governance/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [The Enclosure of Dissent: How Bitcoin Rebuilt the Gatekeeper (Markdown source)](https://secsov.com/articles/the-enclosure-of-dissent/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
+- [The Bitcoin Relationship Map (Markdown source)](https://secsov.com/articles/bitcoin-relationship-map/index.md): Raw Markdown source file; preferred for LLM ingestion over HTML.
 - [Static Per-Output Miner Fee (Markdown source)](https://secsov.com/bips/static-per-output-miner-fee/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
 - [Dynamic Escalation of the Per-Output Miner Fee (Markdown source)](https://secsov.com/bips/dynamic-escalation-per-output-fee/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.
 - [Permanent Data Channel Closure (Markdown source)](https://secsov.com/bips/permanent-data-channel-closure/index.md): BIP pre-proposal Markdown source; preferred for LLM ingestion over HTML.

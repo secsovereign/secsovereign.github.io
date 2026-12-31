@@ -29,7 +29,7 @@
       "title": "Governance Paralysis Was The Victory",
       "description": "Bitcoin is not captured. The implementation that writes the defaults is capturable. Block size war, CVE-2018-17144, and the case for implementation diversity.",
       "published": "2026-02-02",
-      "updated": "2026-11-14",
+      "updated": "2026-12-05",
       "originalUrl": "https://btccommons.substack.com/p/governance-paralysis-was-the-victory"
     },
     {
@@ -78,7 +78,7 @@
       "title": "Why Bitcoin Needs a Specification That Humans Can Read",
       "description": "Verification methodology as a governance question: Orange Paper, Specification Lock, and readable mathematical notation.",
       "published": "2026-07-07",
-      "updated": "2026-11-14",
+      "updated": "2026-12-05",
       "originalUrl": "https://btccommons.substack.com/p/why-bitcoin-needs-a-specification"
     },
     {
@@ -86,7 +86,7 @@
       "title": "The Coordination Gap",
       "description": "Bitcoin solved block consensus. Node software is still written by informal agreement.",
       "published": "2025-11-21",
-      "updated": "2026-09-20",
+      "updated": "2026-12-05",
       "originalUrl": "https://btccommons.substack.com/p/bitcoins-hidden-crisis-when-technical"
     },
     {
@@ -122,7 +122,7 @@
       "title": "The Vertical Layer Problem",
       "description": "Why Bitcoin cannot be governed like an open source project. A dictator is a good way to ship a kernel. It is a bad way to write Bitcoin's node software.",
       "published": "2026-08-27",
-      "updated": "2026-11-14"
+      "updated": "2026-12-05"
     },
     {
       "slug": "the-rules-are-7-percent",
@@ -136,9 +136,9 @@
       "title": "Who Governs Bitcoin's Code, and Why Diligence Doesn't Ask",
       "description": "ETF filings disclose a loose community of core developers. The public record shows five merge keys, no written review minimum, and no tested exit from the Core lineage.",
       "published": "2026-10-30",
+      "updated": "2026-12-21",
       "unsigned": true,
-      "listed": "2026-11-03",
-      "updated": "2026-12-21"
+      "listed": "2026-11-03"
     },
     {
       "slug": "bitcoin-decentralization-dependency-graph",
@@ -159,7 +159,14 @@
       "slug": "the-enclosure-of-dissent",
       "title": "The Enclosure of Dissent: How Bitcoin Rebuilt the Gatekeeper",
       "description": "Bitcoin's rules stay open to dissent only while the people who control them choose to hear it. Four gates have narrowed, and the institutions around them are rewarded for keeping disputes quiet.",
-      "published": "2026-12-06"
+      "published": "2026-12-06",
+      "updated": "2026-12-07"
+    },
+    {
+      "slug": "bitcoin-relationship-map",
+      "title": "The Bitcoin Relationship Map",
+      "description": "What a line on the secsov map means, how a line is drawn, and what the December 1, 2026 reading contains. A citation is not a finding of misconduct.",
+      "published": "2026-12-30"
     }
   ]
 }
